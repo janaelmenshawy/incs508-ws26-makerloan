@@ -5,28 +5,46 @@ import F2Page from './features/F2/F2Page'
 import F3Page from './features/F3/F3Page'
 import F4Page from './features/F4/F4Page'
 import F5Page from './features/F5/F5Page'
+import DemoClock from './shared/DemoClock.jsx'
+import RoleSwitcher from './shared/RoleSwitcher.jsx'
+import { resetDemoData, useDemoStore } from './shared/store.js'
+import './shared/appShell.css'
 
 const tabs = [
-  { id: 'F1', label: 'F1 Catalog', Page: F1Page },
-  { id: 'F2', label: 'F2 Reservations', Page: F2Page },
-  { id: 'F3', label: 'F3 Desk', Page: F3Page },
-  { id: 'F4', label: 'F4 Safety', Page: F4Page },
-  { id: 'F5', label: 'F5 Reports', Page: F5Page },
+  { id: 'F1', label: 'Catalog', Page: F1Page },
+  { id: 'F2', label: 'Availability & reservations', Page: F2Page },
+  { id: 'F3', label: 'Sign-in & desk', Page: F3Page },
+  { id: 'F4', label: 'Safety', Page: F4Page },
+  { id: 'F5', label: 'Expiry, reminders & reports', Page: F5Page },
 ]
 
 export default function App() {
   const [tab, setTab] = useState('F1')
-  const Current = tabs.find(t => t.id === tab).Page
+  const { persistenceAvailable } = useDemoStore()
+  const { Page: FeaturePage, label } = tabs.find(feature => feature.id === tab)
+
   return (
-    <div>
-      <h1>MakerLoan</h1>
-      {/* Member 6: role switcher, demo date control and Reset button go here */}
-      <nav>
-        {tabs.map(t => (
-          <button key={t.id} onClick={() => setTab(t.id)}>{t.label}</button>
+    <div className="app-shell">
+      <header className="app-header">
+        <h1>MakerLoan</h1>
+        <button type="button" className="demo-button reset-button" onClick={resetDemoData}>Reset demo data</button>
+      </header>
+      <div className="demo-controls">
+        <RoleSwitcher />
+        <DemoClock />
+      </div>
+      {!persistenceAvailable && <p className="storage-notice" role="status">Browser storage is unavailable. Changes are kept for this visit.</p>}
+      <nav className="feature-nav" aria-label="Features">
+        {tabs.map(({ id, label }) => (
+          <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>
+            <span className="feature-id">{id}</span>
+            {label}
+          </button>
         ))}
       </nav>
-      <Current />
+      <main className="feature-content" aria-label={label}>
+        <FeaturePage />
+      </main>
     </div>
   )
 }
