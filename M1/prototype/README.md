@@ -73,3 +73,21 @@ IDs are stable strings. For new IDs, keep item IDs unique as entered by staff an
 - The Student role has three accounts. Leila Hassan has a current Power tools briefing, Omar Nabil has none, and Mariam Adel has a briefing from 13 months earlier.
 - On reset, `LON-001` is overdue and `LON-002` is due tomorrow. `RES-001` is active and has a pickup deadline of 28 November at 11:00. One click on **+1 day** puts the demo clock at 28 November 12:00, past that deadline. F5 applies the resulting status change once integrated.
 - **Reset demo data** restores the same equipment, users, records, account and clock each time.
+
+## F4 demo: safety briefing control (R10–R12)
+
+Open the **F4 Safety** tab after **Reset demo data**. The demo date is 27 November 2026.
+
+| Step | Expected result | Req |
+| --- | --- | --- |
+| Check-out safety check: Leila Hassan + ⚠ Cordless drill | Allowed, valid Power tools briefing through 2027-10-26 | R11 |
+| Omar Nabil + ⚠ Cordless drill | Refused, no Power tools briefing | R11 |
+| Mariam Adel + ⚠ Cordless drill | Refused, briefing of 2025-10-27 expired on 2026-10-27 | R11 |
+| Leila Hassan + ⚠ Soldering station | Refused, no Soldering briefing | R11 |
+| Leila Hassan + Tripod | Allowed, item needs no briefing | R11 |
+| Role **Safety officer**: record Omar Nabil / Power tools / today, then re-check Omar + drill | Briefing saved, check now allowed | R10 |
+| As Safety officer, type a date later than today | Error, nothing saved | R10 |
+| Role **Student**: open the register | Only that student's rows, no record form, no edit or delete controls | R12 |
+| Set the demo date to 2027-10-27 | Leila's briefing shows Expired and the drill check is refused | R11, BR07 |
+
+F3 calls `canCheckout(item, user)` from `store.js` at check-out. F4 registers that check in `src/features/F4/registerF4.js` when App imports F4Page, so F3 gets the same decision shown here.
