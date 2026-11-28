@@ -1,4 +1,4 @@
-// OWNER: Member 4. R10: the safety officer records a briefing for a borrower and a safety-flagged category.
+// OWNER: Member 4. R11: the safety officer, or a person they authorize, records a briefing for a borrower and a safety-flagged category.
 import { useState } from 'react'
 import RequirementBadge from '../../shared/RequirementBadge.jsx'
 import { getActiveUser, getDemoClock, getDemoState, updateDemoData, useDemoClock, useDemoStore } from '../../shared/store.js'
@@ -27,15 +27,16 @@ export default function RecordBriefingForm() {
     const current = getDemoState()
     const now = getDemoClock(current).date
     const borrower = current.data.users.find(user => user.id === borrowerId) ?? null
+    const currentRecorder = getActiveUser(current)
     const problems = validateBriefingInput({
-      recorder, borrower, category, briefedOn, briefings: current.data.briefings, today: now,
+      recorder: currentRecorder, borrower, category, briefedOn, briefings: current.data.briefings, today: now,
       safetyCategories: getSafetyCategories(current.data.items),
     })
     setErrors(problems)
     setSaved('')
     if (problems.length > 0) return
 
-    const briefing = createBriefing({ id: crypto.randomUUID(), borrower, category, briefedOn, recorder })
+    const briefing = createBriefing({ id: crypto.randomUUID(), borrower, category, briefedOn, recorder: currentRecorder })
     updateDemoData(({ briefings }) => ({ briefings: [...briefings, briefing] }))
     setSaved(`Recorded a ${category} briefing for ${borrower.name} on ${briefedOn}, valid through ${getLastValidDay(briefedOn)}.`)
     setBorrowerId('')
@@ -45,7 +46,7 @@ export default function RecordBriefingForm() {
 
   return (
     <section className="f4-card" aria-labelledby="f4-record-title">
-      <h3 id="f4-record-title">Record a briefing <RequirementBadge id="R10" /></h3>
+      <h3 id="f4-record-title">Record a briefing <RequirementBadge id="R11" /></h3>
       <p className="f4-note">
         Recorded by {recorder.name}. The date cannot be in the future or so old that the briefing is already expired.
         A renewal is recorded as a new briefing.

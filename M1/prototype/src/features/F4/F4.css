@@ -20,3 +20,8 @@
 .f4-pill { display: inline-block; padding: 0.1rem 0.5rem; border: 1px solid var(--border); border-radius: 0.25rem; background: #f2f5f3; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
 .f4-pill-ok { border-color: #b4d1bf; color: #194c39; background: #e4f0e9; }
 .f4-pill-denied { border-color: #e0b4a8; color: #7a2a14; background: #fbe9e3; }
+.f4-list { display: grid; gap: 0.5rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
+.f4-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 0.4rem; }
+.demo-button.f4-secondary { background: transparent; color: inherit; border: 1px solid var(--border); }
+.f4-actions { margin-top: 0.75rem; align-items: center; }
+.f4-inline-result { margin: 0; padding: 0.4rem 0.75rem; border-radius: 0.4rem; font-weight: 600; }

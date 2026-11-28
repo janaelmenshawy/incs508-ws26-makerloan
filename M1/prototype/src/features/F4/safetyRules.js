@@ -1,4 +1,4 @@
-// OWNER: Member 4. Pure F4 rules for R10-R12. No React and no store access, so every rule is unit-testable.
+// OWNER: Member 4. Pure F4 rules for R10-R12 (team plan numbering). No React and no store access, so every rule is unit-testable.
 // The briefing validity period is read from BR.BR07 only (SRS 5.5).
 import { BR } from '../../shared/brRules.js'
 import { addCalendarMonths, addDays, isDateString } from '../../shared/dates.js'
@@ -27,24 +27,70 @@ export function isBorrower(user) {
   return Boolean(user) && BORROWER_ROLES.includes(user.role)
 }
 
-// R10: the safety officer records briefings. `canRecordBriefings` is the optional delegation flag on a user record.
+// ---------- R11: who records briefings ----------
+
+// Roles the safety officer may authorize to record briefings on their behalf.
+export const DELEGATE_ROLES = [ROLES.DESK_ASSISTANT, ROLES.MAKERSPACE_STAFF, ROLES.MANAGER]
+
+// The safety officer, or a person the officer has authorized (the `canRecordBriefings` flag on the user record).
 export function canRecordBriefings(user) {
-  return user?.role === ROLES.SAFETY_OFFICER || user?.canRecordBriefings === true
+  return user?.role === ROLES.SAFETY_OFFICER || (DELEGATE_ROLES.includes(user?.role) && user?.canRecordBriefings === true)
 }
 
-// R12: the safety officer and the manager see every briefing. A borrower sees only their own.
-export function canViewAllBriefings(user) {
-  return user?.role === ROLES.SAFETY_OFFICER || user?.role === ROLES.MANAGER
+// Only the safety officer authorizes. An authorized person cannot pass the right on.
+export function canAuthorizeRecorders(user) {
+  return user?.role === ROLES.SAFETY_OFFICER
 }
 
-export function canViewRegister(user) {
-  return canViewAllBriefings(user) || isBorrower(user)
+export function getDelegateCandidates(users) {
+  return users.filter(user => DELEGATE_ROLES.includes(user.role))
 }
 
-export function visibleBriefings(briefings, viewer) {
-  if (canViewAllBriefings(viewer)) return briefings
-  if (isBorrower(viewer)) return briefings.filter(briefing => briefing.userId === viewer.id)
-  return []
+// ---------- R12: access to briefing records and loan histories ----------
+
+export const RECORD_ACCESS_ROLES = [ROLES.DESK_ASSISTANT, ROLES.SAFETY_OFFICER, ROLES.MANAGER]
+
+export const ACCESS_RESOURCES = {
+  BRIEFING_RECORDS: 'Briefing records',
+  LOAN_HISTORIES: 'Loan histories',
+}
+
+// One rule for both resources: every user who is not a desk assistant, the safety officer or the manager is refused.
+export function canAccessRecords(user) {
+  return Boolean(user) && RECORD_ACCESS_ROLES.includes(user.role)
+}
+
+export function canAccessResource(user, resource) {
+  return Object.values(ACCESS_RESOURCES).includes(resource) && canAccessRecords(user)
+}
+
+// Role x resource table computed from the live rule, so the screen cannot drift from the code.
+export function getAccessMatrix(roles = Object.values(ROLES)) {
+  return roles.map(role => ({
+    role,
+    access: Object.fromEntries(
+      Object.values(ACCESS_RESOURCES).map(resource => [resource, canAccessResource({ role }, resource)]),
+    ),
+  }))
+}
+
+// Expected outcome per role as written in R12. The access test compares the live rule against this.
+export const EXPECTED_RECORD_ACCESS = {
+  [ROLES.STUDENT]: false,
+  [ROLES.STAFF_BORROWER]: false,
+  [ROLES.LECTURER]: false,
+  [ROLES.DESK_ASSISTANT]: true,
+  [ROLES.MAKERSPACE_STAFF]: false,
+  [ROLES.SAFETY_OFFICER]: true,
+  [ROLES.MANAGER]: true,
+}
+
+export function runAccessTest(roles = Object.values(ROLES)) {
+  return getAccessMatrix(roles).map(({ role, access }) => {
+    const expected = EXPECTED_RECORD_ACCESS[role]
+    const passed = Object.values(access).every(allowed => allowed === expected)
+    return { role, expected, access, passed }
+  })
 }
 
 // ---------- Categories ----------
@@ -90,7 +136,7 @@ export function hasValidBriefingIn(data, userId, category, today) {
   return isBriefingValid(getLatestBriefing(data.briefings, userId, category), today)
 }
 
-// ---------- R11: check-out safety gate ----------
+// ---------- R10: check-out safety gate ----------
 
 // Decides only the safety part of a check-out. F3 applies its own rules (availability, loan type, limits).
 export function checkSafety({ item, user, data, today }) {
@@ -122,12 +168,12 @@ export function checkSafety({ item, user, data, today }) {
   }
 }
 
-// ---------- R10: recording a briefing ----------
+// ---------- R11: recording a briefing ----------
 
 // Returns error messages. An empty list means the briefing can be appended.
 export function validateBriefingInput({ recorder, borrower, category, briefedOn, safetyCategories, briefings, today }) {
   const errors = []
-  if (!canRecordBriefings(recorder)) errors.push('Only the safety officer can record briefings.')
+  if (!canRecordBriefings(recorder)) errors.push('Only the safety officer or a person they authorize can record briefings.')
   if (!isBorrower(borrower)) errors.push('Choose a borrower (Student, Staff borrower or Lecturer).')
   if (!safetyCategories.includes(category)) errors.push('Choose a safety-flagged equipment category.')
 

@@ -4,9 +4,10 @@ import { test } from 'node:test'
 import { seed } from '../../data/seed.js'
 import { DEMO, ROLES } from '../../shared/demoConfig.js'
 import {
-  BRIEFING_STATUS, SAFETY_CODES, canRecordBriefings, canViewRegister, checkSafety, getBriefingExpiry,
-  getBriefingStatus, getLastValidDay, getLatestBriefing, getSafetyCategories, isBriefingValid,
-  validateBriefingInput, visibleBriefings,
+  ACCESS_RESOURCES, BRIEFING_STATUS, EXPECTED_RECORD_ACCESS, SAFETY_CODES, canAccessRecords, canAccessResource,
+  canAuthorizeRecorders, canRecordBriefings, checkSafety, getAccessMatrix, getBriefingExpiry, getBriefingStatus,
+  getDelegateCandidates, getLastValidDay, getLatestBriefing, getSafetyCategories, isBriefingValid, runAccessTest,
+  validateBriefingInput,
 } from './safetyRules.js'
 
 const today = DEMO.initialDate // 2026-11-27
@@ -17,7 +18,7 @@ const [leila, omar, mariam] = ['USR-001', 'USR-002', 'USR-003'].map(user)
 const officer = user('USR-007')
 const drill = item('ITM-006')
 
-test('R11: seed scenarios', () => {
+test('R10: seed scenarios', () => {
   assert.equal(checkSafety({ item: drill, user: leila, data, today }).code, SAFETY_CODES.VALID)
   assert.equal(checkSafety({ item: drill, user: omar, data, today }).code, SAFETY_CODES.NO_BRIEFING)
   assert.equal(checkSafety({ item: drill, user: mariam, data, today }).code, SAFETY_CODES.EXPIRED)
@@ -25,7 +26,7 @@ test('R11: seed scenarios', () => {
   assert.equal(checkSafety({ item: item('ITM-008'), user: omar, data, today }).code, SAFETY_CODES.NOT_REQUIRED)
 })
 
-test('R11: missing item or user is refused', () => {
+test('R10: missing item or user is refused', () => {
   assert.equal(checkSafety({ item: null, user: leila, data, today }).code, SAFETY_CODES.NO_ITEM)
   assert.equal(checkSafety({ item: drill, user: null, data, today }).code, SAFETY_CODES.NO_USER)
 })
@@ -59,7 +60,7 @@ test('safety categories follow the catalog flags', () => {
   assert.deepEqual(getSafetyCategories(flagged), ['Power tools', 'Soldering', 'Virtual reality'])
 })
 
-test('R10: valid input has no errors', () => {
+test('R11: valid input has no errors', () => {
   const errors = validateBriefingInput({
     recorder: officer, borrower: omar, category: 'Power tools', briefedOn: today,
     safetyCategories: getSafetyCategories(data.items), briefings: data.briefings, today,
@@ -67,7 +68,7 @@ test('R10: valid input has no errors', () => {
   assert.deepEqual(errors, [])
 })
 
-test('R10: rejects wrong recorder, borrower, category, future, expired and duplicate dates', () => {
+test('R11: rejects wrong recorder, borrower, category, future, expired and duplicate dates', () => {
   const base = {
     recorder: officer, borrower: omar, category: 'Power tools', briefedOn: today,
     safetyCategories: getSafetyCategories(data.items), briefings: data.briefings, today,
@@ -82,16 +83,37 @@ test('R10: rejects wrong recorder, borrower, category, future, expired and dupli
   assert.equal(check({ borrower: leila, briefedOn: data.briefings[0].briefedOn }).length, 1) // duplicate
 })
 
-test('R10: delegation flag lets another user record briefings', () => {
-  assert.equal(canRecordBriefings({ role: ROLES.MAKERSPACE_STAFF, canRecordBriefings: true }), true)
-  assert.equal(canRecordBriefings(user('USR-009')), false)
+test('R11: officer authorizes, delegate records but cannot re-authorize', () => {
+  const samir = user('USR-006')
+  const delegate = { ...samir, canRecordBriefings: true }
+  assert.equal(canRecordBriefings(samir), false)
+  assert.equal(canRecordBriefings(delegate), true)
+  assert.equal(canAuthorizeRecorders(officer), true)
+  assert.equal(canAuthorizeRecorders(delegate), false)
+  assert.equal(canRecordBriefings({ ...leila, canRecordBriefings: true }), false) // borrowers cannot be delegates
+  assert.deepEqual(getDelegateCandidates(data.users).map(u => u.id), ['USR-006', 'USR-008', 'USR-009'])
+  const errors = validateBriefingInput({
+    recorder: delegate, borrower: omar, category: 'Power tools', briefedOn: today,
+    safetyCategories: getSafetyCategories(data.items), briefings: data.briefings, today,
+  })
+  assert.deepEqual(errors, [])
 })
 
-test('R12: register visibility', () => {
-  assert.equal(visibleBriefings(data.briefings, officer).length, 2)
-  assert.equal(visibleBriefings(data.briefings, user('USR-008')).length, 2)
-  assert.deepEqual(visibleBriefings(data.briefings, leila).map(b => b.userId), ['USR-001'])
-  assert.equal(visibleBriefings(data.briefings, omar).length, 0)
-  assert.equal(canViewRegister(user('USR-006')), false)
-  assert.equal(visibleBriefings(data.briefings, user('USR-006')).length, 0)
+for (const [role, expected] of Object.entries(EXPECTED_RECORD_ACCESS)) {
+  test(`R12: access test for ${role}`, () => {
+    for (const resource of Object.values(ACCESS_RESOURCES)) {
+      assert.equal(canAccessResource({ role }, resource), expected, `${role} / ${resource}`)
+    }
+  })
+}
+
+test('R12: every seed user gets the expected access', () => {
+  for (const seedUser of data.users) assert.equal(canAccessRecords(seedUser), EXPECTED_RECORD_ACCESS[seedUser.role])
+  assert.equal(canAccessRecords(null), false)
+  assert.equal(canAccessResource(officer, 'Something else'), false)
+})
+
+test('R12: access matrix covers all 7 roles and the access test passes', () => {
+  assert.equal(getAccessMatrix().length, Object.values(ROLES).length)
+  assert.ok(runAccessTest().every(row => row.passed))
 })
