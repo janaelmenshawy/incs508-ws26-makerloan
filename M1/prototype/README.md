@@ -73,3 +73,25 @@ IDs are stable strings. For new IDs, keep item IDs unique as entered by staff an
 - The Student role has three accounts. Leila Hassan has a current Power tools briefing, Omar Nabil has none, and Mariam Adel has a briefing from 13 months earlier.
 - On reset, `LON-001` is overdue and `LON-002` is due tomorrow. `RES-001` is active and has a pickup deadline of 28 November at 11:00. One click on **+1 day** puts the demo clock at 28 November 12:00, past that deadline. F5 applies the resulting status change once integrated.
 - **Reset demo data** restores the same equipment, users, records, account and clock each time.
+
+## F4 demo: safety briefing control (R10–R12)
+
+Open the **F4 Safety** tab after **Reset demo data** (demo date 27 November 2026). Rule unit tests: `node --test src/features/F4/`.
+
+| Step | Expected result | Req |
+| --- | --- | --- |
+| Role **Desk assistant**: check Leila Hassan + ⚠ Cordless drill | Allowed, Power tools briefing valid through 2027-10-26 | R11 |
+| Omar Nabil + ⚠ Cordless drill | Refused, no Power tools briefing | R11 |
+| Mariam Adel + ⚠ Cordless drill | Refused, briefing of 2025-10-27 was valid through 2026-10-26 | R11 |
+| Leila Hassan + ⚠ Soldering station | Refused, no Soldering briefing | R11 |
+| Leila Hassan + Tripod | Allowed, item needs no briefing | R11 |
+| Desk assistant opens the register | Access denied, no record form | R12 |
+| Role **Safety officer**: record a briefing dated later than today | Error, nothing saved | R10 |
+| Record Omar / Power tools / 2025-11-27 | Error, it would already be expired | R10 |
+| Record Leila / Power tools / 2026-10-27 | Error, duplicate entry | R10 |
+| Record Omar / Power tools / today, then re-check Omar + drill | Saved; check now Allowed; clearance overview updates | R10, R11 |
+| Role **Student** (Leila) | "Am I cleared to borrow?" for herself only; register shows only her rows; no edit or delete controls | R11, R12 |
+| Set the demo date to 2027-10-26, then 2027-10-27 | Leila + drill Allowed, then Refused | R11, BR07 |
+| Flag a new item category in F1 | That category appears in the F4 record form and the gate applies to it | R10, R11 |
+
+F3 calls `canCheckout(item, user)` from `store.js`. `src/features/F4/registerF4.js` installs the F4 check at startup, so F3 gets the same decision shown here.

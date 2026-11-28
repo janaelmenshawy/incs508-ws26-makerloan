@@ -28,3 +28,12 @@ Output Produced: The 7 files in M1/prototype/src/features/F5/: F5Page.jsx, f5Log
 How Verified, Tested, or Modified: Tested each screen by hand in the browser. R13: after Reset, RES-001 is Active and the VR headset is unavailable; one "+1 day" turns RES-001 to Expired and the headset to Available. R14: the reminder log has 3 entries on 27 Nov, 4 on 28 Nov and 8 on 2 Dec, with no duplicates. R15: as Manager on 28 Nov, 2 loans, 1 overdue return and 2 damaged or missing items; as Student, "Access denied". The code also passed lint and a production build. Modifications: none
 
 ---
+
+Date: 28 Nov 2026
+Tool: Claude Code (Claude Opus 5.5)
+Team Member: Ahmed Atef (Member 4)
+Purpose: Rebuild the F4 prototype after the earlier F4 work was reverted: record a briefing (R10), check-out safety check (R11) and the append-only briefing register (R12), using BR07 from `brRules.js`. AI was used only for the prototype and its README demo table, not for the SRS.
+Output Produced: 8 files in M1/prototype/src/features/F4/: F4Page.jsx, safetyRules.js, safetyRules.test.js, registerF4.js, EligibilityCheck.jsx, RecordBriefingForm.jsx, BriefingRegister.jsx and F4.css. The "F4 demo" table in M1/prototype/README.md.
+How Verified, Tested, or Modified: `npm run lint` and `npm run build` pass, and the 10 unit tests in safetyRules.test.js pass (`node --test src/features/F4/`), including the BR07 boundary and a leap-day date. In the browser after Reset: Leila + drill allowed, Omar refused (no briefing), Mariam refused (expired), Leila + soldering station refused, Leila + tripod allowed. As Safety officer, a future date, an already-expired date and a duplicate entry are rejected; recording Omar / Power tools today makes Omar allowed. A Student sees only their own rows, a Desk assistant gets "Access denied" for the register, and no edit or delete controls exist. On 2027-10-26 Leila is allowed and on 2027-10-27 she is refused. No console errors.
+
+---
