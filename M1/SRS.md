@@ -68,6 +68,33 @@
 
 ### 4.4 F4 Safety Briefing Control
 
+#### 4.4.1 Description and Priority
+
+Some equipment can be used safely only after a safety briefing, and today the desk cannot easily check this (case: Problem). F4 lets the occupational safety officer record briefings. At check-out, it refuses loans of safety-flagged items to borrowers without a valid briefing. It also keeps a briefing record that cannot be changed and that serves as proof.
+
+**Priority: High.** F4 directly serves **BG4** ("safety-relevant equipment is only used by people who are allowed to use it"). Missing it has a high penalty, because a person could be injured and the university is liable. Stakeholders: Ms. Grace Okafor (safety officer), loan desk student assistants, and borrowers.
+
+#### 4.4.2 Stimulus/Response Sequences
+
+| # | Stimulus | Response |
+|---|---|---|
+| 1 | The safety officer selects a borrower, a safety-flagged category and a briefing date, then submits. | The system validates the input (R10). It stores the briefing with the officer as recorder and shows it in the briefing register. |
+| 2 | The safety officer submits a briefing date later than today. | The system rejects it with an error and stores nothing (R10). |
+| 3 | A desk assistant checks out a safety-flagged item for a borrower who holds a valid briefing for that category (BR07). | The system allows the check-out (R11). |
+| 4 | A desk assistant checks out a safety-flagged item for a borrower with no briefing, or whose latest briefing has expired (BR07). | The system refuses the check-out and states the reason: no briefing, or the date it expired (R11). |
+| 5 | A borrower opens the briefing register. | The system shows only that borrower's briefings and their status, with no edit or delete controls (R12). |
+| 6 | The date reaches the expiry date of a borrower's latest briefing (BR07). | The briefing shows as Expired, and sequence 4 applies from then on (R11). |
+
+#### 4.4.3 Functional Requirements
+
+| ID | Type | Requirement | Traces to case | Prototype |
+|---|---|---|---|---|
+| R10 | FR | The system shall let the safety officer record a safety briefing for a borrower (Student, Staff borrower or Lecturer) and a safety-flagged equipment category, storing borrower, category, briefing date and recording officer. It shall reject a briefing date later than the current date. | BG4; Problem bullet 4; stakeholder Ms. Okafor; First Question 4 ("who decides") | F4 tab → *Record a briefing* (`RecordBriefingForm.jsx`) |
+| R11 | FR | At check-out, the system shall refuse a loan of a safety-flagged item unless the borrower holds a briefing for that item's category that is valid under BR07. The refusal shall state the reason: no briefing, or the date it expired. | BG4; Scope "Check-out and check-in at the desk" | F4 tab → *Check-out safety check* (`EligibilityCheck.jsx`); F3 check-out via `canCheckout` (`registerF4.js`, `safetyRules.js`) |
+| R12 | NFR | Recorded briefings shall be append-only. No role can edit or delete one, and a renewal is recorded as a new briefing. Each borrower can view only their own briefings. | BG4; First Question 4 ("how is that proven") | F4 tab → *Briefing register* (`BriefingRegister.jsx`) |
+
+**Verification:** each row of 4.4.2 is one acceptance test. They are listed as demo steps in `M1/prototype/README.md` ("F4 demo").
+
 ### 4.5 F5 Expiry, Overdue Reminders and Reports
 
 ## 5. Other Nonfunctional Requirements
