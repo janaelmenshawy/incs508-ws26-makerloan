@@ -109,6 +109,10 @@ Some equipment can be used safely only after a safety briefing, and today the de
 
 ### 5.5 Business Rules
 
+| ID | Business rule | Applied by |
+|---|---|---|
+| BR07 | **Safety briefing validity.** A safety briefing is valid from its briefing date until the day before the same date 12 months later. If that date does not exist, the last day of that month is used. When a borrower has several briefings for one category, only the latest counts. | R11 (F4) |
+
 ## 6. Other Requirements
 
 ## Appendix A: Glossary
