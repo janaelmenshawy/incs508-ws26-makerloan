@@ -28,12 +28,3 @@ Output Produced: The 7 files in M1/prototype/src/features/F5/: F5Page.jsx, f5Log
 How Verified, Tested, or Modified: Tested each screen by hand in the browser. R13: after Reset, RES-001 is Active and the VR headset is unavailable; one "+1 day" turns RES-001 to Expired and the headset to Available. R14: the reminder log has 3 entries on 27 Nov, 4 on 28 Nov and 8 on 2 Dec, with no duplicates. R15: as Manager on 28 Nov, 2 loans, 1 overdue return and 2 damaged or missing items; as Student, "Access denied". The code also passed lint and a production build. Modifications: none
 
 ---
-
-Date: 28 Nov 2026
-Tool: Claude Code (Claude Opus 5.5)
-Team Member: Ahmed Atef (Member 4)
-Purpose: Build the F4 prototype: record a briefing (R10), check-out safety check (R11) and the append-only briefing register (R12), using BR07 from `brRules.js`. Also draft SRS section 4.4 for me to review and edit.
-Output Produced: The 7 files in M1/prototype/src/features/F4/: F4Page.jsx, safetyRules.js, registerF4.js, RecordBriefingForm.jsx, EligibilityCheck.jsx, BriefingRegister.jsx and F4.css. An "F4 demo" table in M1/prototype/README.md. A draft of SRS 4.4 and the BR07 wording (not committed).
-How Verified, Tested, or Modified: Ran `npm run lint` and `npm run build` with no errors, then tested every case in the browser after Reset. R11: Leila + Cordless drill is allowed, Omar + drill is refused (no briefing), Mariam + drill is refused (expired 2026-10-27), Leila + Soldering station is refused, and Leila + Tripod is allowed (not flagged). R10: as Safety officer, a briefing date of 2026-12-01 is rejected and nothing is saved; recording Omar / Power tools on 2026-11-27 saves it, and Omar + drill becomes allowed. R12: a Student sees only their own rows and no record form, a Desk assistant gets "Access denied", the Manager sees all rows, and no edit or delete controls exist. BR07 boundary: on 2027-10-26 Leila is allowed and on 2027-10-27 she is refused. The record persisted in browser storage and Reset removed it. Modification: testing showed that "valid until 2027-10-27" contradicted BR07 (that date is already invalid), so I changed the screens to show the last valid day ("valid through 2027-10-26").
-
----
