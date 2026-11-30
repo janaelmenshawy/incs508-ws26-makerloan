@@ -1,75 +1,70 @@
-# MakerLoan prototype
+# MakerLoan prototype (Milestone 1)
 
-Run from `M1/prototype`.
+A browser prototype of MakerLoan 1.0 that implements every requirement in [`M1/SRS.md`](../SRS.md): 5 features (F1–F5), 15 requirements (R01–R15) and business rules BR-01 to BR-05. Each screen and control carries a small badge such as `R04`, which names the requirement it demonstrates.
+
+## Run it
+
+You need Node.js 20 or newer. From `M1/prototype`:
 
 ```sh
 npm ci
-npm run dev
+npm run dev        # open http://localhost:5173
 ```
 
-Open the URL printed by Vite, usually `http://localhost:5173`. Use `npm run lint` and `npm run build` to check the app.
+Other scripts:
 
-Member 6 owns `src/shared/` and `src/data/seed.js`. Members 1–5 own their respective `src/features/F1` through `F5` folders. Members 6 and 7 own `src/App.jsx`.
-
-## Shared store
-
-Each feature page subscribes to the same store. From `src/features/F1/F1Page.jsx` or any sibling feature page:
-
-```jsx
-import RequirementBadge from '../../shared/RequirementBadge.jsx'
-import { BR } from '../../shared/brRules.js'
-import { CONDITIONS } from '../../shared/demoConfig.js'
-import { updateDemoData, useDemoStore } from '../../shared/store.js'
-
-function ItemCondition({ itemId }) {
-  const { data } = useDemoStore()
-  const item = data.items.find(candidate => candidate.id === itemId)
-  if (!item) return null
-
-  function markDamaged() {
-    updateDemoData(({ items }) => ({
-      items: items.map(candidate => candidate.id === itemId
-        ? { ...candidate, condition: CONDITIONS.DAMAGED }
-        : candidate),
-    }))
-  }
-
-  return (
-    <button type="button" onClick={markDamaged}>
-      Mark {item.name} Damaged <RequirementBadge id="R02" />
-    </button>
-  )
-}
-
-const loanTypes = Object.values(BR.BR01)
-```
-
-- Read `useDemoStore()` inside React components and `getDemoState()` in event handlers or plain functions. A snapshot contains `data`, `demoDate`, `activeUserId` and `persistenceAvailable`. `getActiveUser(snapshot?)` returns the selected record or `null`. F3 can call `setActiveUser(userId)` to synchronize its account picker with the shell.
-- Treat snapshots as read-only. Call `updateDemoData(current => ({ items, loans }))` with only the changed collections and fresh arrays. Its synchronous callback receives the latest data. Return related changes in one call, such as a new loan and its collected reservation, so all pages observe the same update.
-- The browser persists one snapshot under `makerloan.demo.v1`. Refreshing in the same browser and origin restores data, date and account. Run the demo in one tab. `resetDemoData()` restores a fresh copy of the original seed, the initial date and the default account.
-- Consume `useDemoClock()` inside components and `getDemoClock()` in plain functions. Use `setDemoDate(date)` or `advanceDemoDay()` to change it. Compare `YYYY-MM-DD` dates with `date` and `YYYY-MM-DDTHH:mm` timestamps with `now`. Both represent the demo calendar and use fixed-width, timezone-free strings. `addDays` and `addCalendarMonths` in `dates.js` handle calendar arithmetic. Month shifts clamp to the last valid day in the destination month.
-
-## Record shapes for feature owners
-
-IDs are stable strings. For new IDs, keep item IDs unique as entered by staff and use `crypto.randomUUID()` for generated records. Refer to other records by ID and match category strings exactly.
-
-| Collection | Fields |
+| Command | What it does |
 | --- | --- |
-| `items` | `id`, `name`, `category`, `loanType`, `condition`, `notes`, `requiresBriefing` (boolean), `assetRegisterRef` (manual reference) |
-| `users` | `id`, `name`, `role`. Proposed optional `canRecordBriefings` boolean for F4 delegation. |
-| `briefings` | `id`, `userId`, `category`, `briefedOn` (date), `recordedById` |
-| `reservations` | Common fields `id`, `type`, `borrowerId`, `reservedOn`, `pickupDate`, `status`. Individual adds `itemId`. Proposed Course fields `category`, `quantity`, `endDate`, with `pickupDate` as the first day of the course range. |
-| `loans` | `id`, `itemId`, `borrowerId`, `assistantId`, `checkedOutAt` (timestamp), `dueOn` (date), `returnedAt` (timestamp or `null`), `returnCondition` (condition or `null`), `reservationId` (ID or `null`). Multiple loans can point to one course reservation. |
+| `npm test` | Runs the 60 automated checks (unit, integration, concurrency, edge cases) with Node's built-in test runner |
+| `npm run lint` | ESLint |
+| `npm run build` | Production build in `dist/` (any static web server can host it) |
+| `npm run verify` | Runs test, lint and build together |
 
-- **F1 and F2** import `CONDITIONS`, `RESERVATION_TYPES`, `RESERVATION_STATUSES` and `ROLES` from `demoConfig.js` as needed. Item availability can use shared items, their loans and reservations. F2 and F5 should confirm the proposed course shape and the `Active`, `Collected`, `Expired` transitions together.
-- **F3** imports `getLoanDueDate({ role, checkedOutOn, courseEndDate })` from `brRules.js`. Pass the date portion of `checkedOutAt` as `checkedOutOn`. It returns the due date or `null` when no rule matches or a lecturer course end date is missing. `canCheckout(item, user)` in `store.js` returns `{ allowed, reason }`.
-- **F4** calls `registerSafetyChecks({ hasValidBriefing, canCheckout })` from a plain F4 module loaded at startup. The callbacks can read `getDemoState()` and `getDemoClock()` on each invocation. `hasValidBriefing(user, category)` returns a boolean. Until registration, both shared helpers deny the safety check. Coordinate the callback implementation with F3.
-- **F5** uses `getPickupDeadline(pickupDate)` and `BR.BR08.reminderOffsetsDays` from `brRules.js`. The deadline is in the `now` timestamp format. F5 owns expiry, reminders and reports. Let Member 6 know if the reminder log needs an additional persisted collection or a clock listener mounted at app startup.
+The app keeps its data in the browser (localStorage), so a refresh keeps your changes. **Reset demo** in the top bar puts back the seed data and sets the clock to **Mon 30 Nov 2026, 10:00**. Sign-in is per tab, so you can open two tabs as two different people.
 
-## Demo setup
+## Demo accounts (simulated university sign-in, R05)
 
-`demoConfig.js` sets the initial date to 27 November 2026, holds the simulated time at 12:00 and assumes the desk opens daily at 09:00. These are configurable demo assumptions. Rule values live in `brRules.js`.
+| University ID | Name | Role | Set up to show |
+| --- | --- | --- | --- |
+| s1001 | Leila Hassan | Student | Valid Power tools briefing; holds reservation RES-1 (VR-001, pickup today) |
+| s1002 | Omar Nabil | Student | Camera CA-001 is overdue, so they are blocked by BR-04 |
+| s1003 | Mariam Adel | Student | Power tools briefing expired (Oct 2025) |
+| s1004 | Karim Fathy | Student | Holds 3 items (2 loans + 1 reservation), the BR-02 student maximum |
+| st2001 | Nadia Salem | Staff | 14-day loans, no briefing |
+| l3001 | Prof. Lea Hoffmann | Lecturer | 28-day course loans |
+| a4001 | Samir Aziz | Desk assistant | Check-out, check-in, overview, notices |
+| m5001 | Jonas Richter | Manager | Everything above, plus catalog editing, CSV export and rule settings |
+| o6001 | Grace Okafor | Safety officer | Records briefings |
 
-- The Student role has three accounts. Leila Hassan has a current Power tools briefing, Omar Nabil has none, and Mariam Adel has a briefing from 13 months earlier.
-- On reset, `LON-001` is overdue and `LON-002` is due tomorrow. `RES-001` is active and has a pickup deadline of 28 November at 11:00. One click on **+1 day** puts the demo clock at 28 November 12:00, past that deadline. F5 applies the resulting status change once integrated.
-- **Reset demo data** restores the same equipment, users, records, account and clock each time.
+## Demo script and traceability (R01–R15)
+
+Each row follows the SRS "Test:" line for that requirement. "Test file" names the automated check.
+
+| Req | Type | Feature | Screen (role) | How to demonstrate | Code | Test file |
+| --- | --- | --- | --- | --- | --- | --- |
+| R01 | FR | F1 | Catalog (manager) | **Add item**: fill in all seven fields, save. **Edit**: change the condition. Reload, and the values are still there. A duplicate ID is refused. | `domain/catalog.js` `saveItem` | `f1-catalog.test.js` |
+| R02 | FR | F1 | Catalog (anyone) | Search "sony": CA-002 shows **On loan** and its due date under "Next free". Filter by category. | `catalog.js` `searchItems` | `f1-catalog.test.js` |
+| R03 | NFR | F1 | Catalog | Click **Run search benchmark**: 2,000 items × 100 searches, p95 shown against the 2 s target. Each search also shows its time. | `catalog.js` search index | `f1-catalog.test.js` (100 concurrent searches) |
+| R04 | FR | F2 | Reserve, My reservations (borrower) | (a) Nadia reserves EK-001 for tomorrow: confirmed. (b) Leila tries EK-001 on an overlapping day: refused (R04). (c) Karim reserves anything: refused (BR-02). (d) Click **+1 day** twice (clock past 12:00 on 1 Dec): RES-1 turns Expired and VR-001 is Available. | `domain/reservations.js` | `f2-reservations.test.js` |
+| R05 | C | F2 | Sign-in | Only university sign-in is offered; user records have no password field. | `screens/SignIn.jsx`, `domain/seed.js` | `f2-reservations.test.js` |
+| R06 | NFR | F2 | Health (`#/health`, no sign-in) | Shows status OK, version, uptime and the 99% monthly target for an uptime monitor. | `screens/Health.jsx` | `f2-reservations.test.js` |
+| R07 | FR | F3 | Desk check-out (assistant) | EK-001 + s1001: the loan is saved with borrower, assistant, time and a due date 7 days later (BR-01). Staff gets 14 days, a lecturer with "course" gets 28, and makerspace-only items (MI-002) are due today by 18:00. | `domain/loans.js` `checkOut` | `f3-desk.test.js` |
+| R08 | FR | F3 | Desk check-in (assistant) | CA-002 as Good → Available. LP-001 as Damaged with a note → Out of service. | `loans.js` `checkIn` | `f3-desk.test.js` |
+| R09 | FR | F3 | Item overview (assistant, manager) | Tick **Overdue only**: just CA-001 (Omar). Manager: **Export CSV** has the same rows. Borrowers don't see this screen. | `domain/overview.js` | `f3-desk.test.js` |
+| R10 | C | F3 | — | Runs in any modern browser; dependencies are React (MIT) and build tools (MIT); no new hardware. | `package.json` | `f3-desk.test.js` (licence check) |
+| R11 | FR | F4 | Notice log (assistant, manager), My reservations (borrower) | Check out an item, then move the demo clock across its due date: reminder 1 day before, overdue 1 day after, repeat every 3 days, **Lost** at 21 days (manager notified). Jumping the clock never creates duplicates. | `domain/overdue.js`, `policy.js` `noticeSchedule` | `f4-overdue.test.js` |
+| R12 | FR | F4 | Reserve, Desk check-out | As Omar, reserve: "Not allowed: you still have an overdue item (BR-04)." At the desk the same message appears. Check in CA-001 and both work again. | `domain/eligibility.js` | `f4-overdue.test.js` |
+| R13 | NFR | F4 | Rule settings (manager) | Set student loan days to 10 and save. The next student check-out is due in 10 days; existing loans keep their date. No code change needed. | `domain/settings.js`, `rules.js` | `f4-overdue.test.js` |
+| R14 | FR | F5 | Safety briefings (safety officer) | Record s1002 / Power tools / today: Cleared until +12 months. A date over 12 months old shows Expired. | `domain/safety.js` | `f5-safety.test.js` |
+| R15 | FR | F5 | Reserve, Desk check-out | Nadia reserves PT-001, or the desk checks out PT-002 to Mariam: "Not allowed: no valid safety briefing for Power tools (BR-05)." After R14 records a briefing, both work. | `eligibility.js` + `safety.js` | `f5-safety.test.js` |
+
+Business-rule values exist in exactly one place: `src/domain/rules.js` (defaults) and the manager's Rule settings (live values).
+
+## What is simulated
+
+- **University SSO (SRS 3.3)**: the sign-in screen lists the university accounts instead of redirecting to the real identity provider.
+- **E-mail (SRS 3.4)**: notices are written to the notice log with `channel: e-mail` instead of being sent.
+- **Time**: the demo clock in the top bar stands in for the daily scheduler.
+- **Hosting (R06/R10)**: the build is a static web app that IT can serve from its VM. The health page is what an uptime monitor would poll.
+
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/VERIFICATION.md](docs/VERIFICATION.md).
