@@ -246,7 +246,7 @@ This section lists assumptions made by the team and external dependencies on whi
 - **A7.** Reminder notifications are delivered using the notification channel described in Section 3.4.
 - **A8.** The finance register reference number entered for an item is assumed to match a valid entry in the finance department's asset register (R03).
 - **A9.** The user recieves the notifications through email.
-
+- **A10.** Borrower identity, loan history and briefing records are assumed to be sensetive data.
 #### Dependencies
 
 - **D1.** The university identity service provided by University IT is required for user authentication (R07, Section 3.3).
@@ -363,14 +363,47 @@ Given a makerspace staff user is editing an item,
 
 ### 5.1 Performance Requirements
 
+No performance requirements are specified in this version since the expected number of users, items and loans has not been defined by the client.
+
 ### 5.2 Safety Requirements
+
+This version has no separate safety requirements. The software controls no equipment. Access to safety-flagged equipment is controlled by F4 in SRS 4.4.
+Check out is refused without valid briefing (R10).
+The staff mark items as safety-flagged, and the safety officer records who has been briefed.
 
 ### 5.3 Security Requirements
 
+Authentication: Every user is identified through the university identity service, and MakerLoan stores no separate passwords (R07), described in SRS 3.3.
+Access to sensitive data: Briefing records and loan histories are restricted to the desk assistant, the safety officer and the manager. This is R12 in SRS 4.4.
+Sensitive data: Borrower identity, loan history and briefing records are sensitive data.
+
+No further security measures are specified in this version, such as encryption, audit logging or data retention. Hosting is undecided, so these depend on University IT.
+
 ### 5.4 Software Quality Attributes
+
+No separate quality attributes are specified in this version, as the client hasn't defined targets for things like availability, usability or response times.
+
+R12 (a non-functional requirement) covers restricted access to briefing records and loan histories, verified by an access test per role.
+
+Availability expectations, usability goals for desk assistants and borrowers, and maintainability are all unspecified and are listed in Appendix C to be confirmed with Mr. Richter.
 
 ### 5.5 Business Rules
 
-| ID | Business Rule |
-|----|---------------|
-| BR01 | Loan type shall be either "Take-home" or "Makerspace-only". |
+| ID | Business Rule | Used By |
+|----|---------------|---------|
+| BR01 | Loan type is either **Take-home** or **Makerspace-only**. | R01 |
+| BR02 | A pickup date may be at most 7 days after the reservation date. | R05 |
+| BR03 | A borrower may hold at most 3 active reservations. | R05 |
+| BR04 | An uncollected reservation expires 2 hours after the desk opens on the pickup day. | R13 |
+| BR05 | A course reservation covers one category, at most 10 units, for at most 4 weeks, and may be made at most 3 months in advance. | R06 |
+| BR06 | Due date determination follows the first matching rule: lecturer course loan → course end date; staff borrower → 14 days; student borrower → 7 days. | R08 |
+| BR07 | A safety briefing remains valid for 12 months for each equipment category. | R10 |
+| BR08 | Reminder notifications are sent 1 day before the due date and on each of the 3 days following the due date. | R14 |
+
+## 6. Other Requirements
+
+## Appendix A: Glossary
+
+## Appendix B: Analysis Models
+
+## Appendix C: To Be Determined List
