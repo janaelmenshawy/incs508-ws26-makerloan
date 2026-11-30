@@ -92,7 +92,7 @@
 
 ## 1.0. Introduction
 ### 1.1. Purpose 
-This Software Requirements Specification (SRS) provides a detailed description of the MarkLoan system. It outlines the system's objectives, features, interfaces, requirements, and operational constraints. The document is intended to guide both stakeholders and developers by establishing a clear understanding of the system and its expected functionality.
+This Software Requirements Specification (SRS) provides a detailed description of the MakerLoan system. It outlines the system's objectives, features, interfaces, requirements, and operational constraints. The document is intended to guide both stakeholders and developers by establishing a clear understanding of the system and its expected functionality.
 ### 1.2. Document Convensions
 
 The following conventions are used throughout this Software Requirements Specification (SRS) to ensure consistency, traceability, and clarity.
@@ -147,4 +147,141 @@ This SRS is intended for stakeholders, developers, and academic evaluators invol
 
 Readers who are new to the project should begin with **Section 1.4 (Product Scope)** to understand the objectives of the system. They should then review **Section 2.2 (Product Functions)**, followed by **Section 4 (System Features)**. Finally, they should consult **Section 5.5 (Business Rules)** and **Sections 3.3–3.4 (Interfaces)** to understand the rules and integrations that govern the system.
 
-### 1.4. The Scope
+### 1.4. Product Scope
+
+Makerloan is an equipment loan management system that addresses the challenges of tracking borrowed equipment and maintaining accurate borrower records. 
+It enables users to to know at any time where each item is (BG1) by maintaining an Equipment Catalog that includes every items's Condition(F1) and report desk checkins and checkouts (F3), Lets borrowers check availability and reserve equipment (BG2) through an availability and reservation section that for every item shows whether its Available or not with the reason(F2). The system also enables users to reduce overdue and lost equipment (BG3) through  An Overdue List / Reminders screen. A Manager has a Report screen with a date range showing loans per category, the overdue count and the list of Damaged or Missing items. (F5). The system makes sure safety-relevant equipment is only used by people who are allowed to use it (BG4) by providing a blocked state at check-out incase the user has no valid briefing for that category (F4).
+
+**The following functionality is included in the scope of this version of the MakerLoan system:**
+
+- Management of an equipment catalog, including equipment details and condition information.
+- Display of equipment availability and support for equipment reservations.
+- User authentication and desk-based equipment check-out and check-in processes.
+- Verification of required safety briefing completion before equipment can be borrowed.
+- Management of loan expiry dates and overdue items, including reminder notifications.
+- Generation of reports for managers related to equipment inventory, loans, reservations, and overdue items.
+
+**The following functionality is outside the scope of this version of the MakerLoan system:**
+
+- Purchasing, procurement, or inventory acquisition of new equipment.
+- Booking or scheduling of rooms, workspaces, or machines that remain within the Makerspace and are not loaned to users.
+- Repair and maintenance management beyond recording and updating the condition of an item.
+- Automatic synchronization with the finance register or external financial systems.
+- Tracking, monitoring, or usage logging of Makerspace-only items that are not borrowed through the loan process.
+
+This version focuses exclusively on the management of loanable equipment and the associated reservation, borrowing, return, overdue, and reporting processes.
+
+## 2. Overall Description
+
+### 2.1 Product Perspective
+
+MakerLoan is a new equipment loan management system for the Makerspace. The current loan process is managed using paper loan slips and a shared spreadsheet maintained by student assistants at the loan desk. This process makes it very difficult to determine where an item is, who has borrowed it, and when it is expected to be returned, it also allows for items to go missing. Students cannot easily check equipment availability before visiting the Makerspace, overdue loans require manual follow-up, and verifying whether required safety briefings have been completed is difficult at the desk.
+MakerLoan tackles all those problems rather than extending an existing software system. It provides a self-contained system for managing equipment records, reservations, loans, returns, overdue items, and reporting activities related to Makerspace equipment.
+The system interacts with a small number of external systems. User authentication is performed through the university identity service, enabling users to access the system using their university accounts. Each equipment item stores a reference number from the finance department's asset register, which is entered manually. The system also uses the borrower's notification channel to send overdue reminders, as described in Section 3.4.
+The primary user groups of MakerLoan are borrowers, desk assistants, Makerspace staff, safety officers, lecturers, and the Makerspace manager. The responsibilities and characteristics of these user groups are described in Section 2.3.
+
+### 2.2 Product Functions
+
+The system's overall function includes knowing where items are at all times, letting borrowers check and reserve items, controlling who can borrow safety equipment and handling overdue items and reports.
+**The system features:**
+- F1: Equipment Catalog and Condition - this feature aims to allow makerspace staff to create equipment, manage them through a list containing all equipment including their condition (Good, Damaged, Missing) and a note, the system also stores on each item the refrence number of the university's official asset register. This contributes to the first business goal, this feature also contains Requirements (R01-R03)
+- F2: Availability and Reservations - this feature aims to show a signed-n borrower whether an item is available on a chosen date, allow a student/ staff member to reserve an available take-home item for pickup and allows lecturers to reserve a quantity of items of one category for a course date range. This feature satisfies business goal two and contains the Requirements (R04-R06)
+- F3: Sign-in and Desk Check-out/Check-in - this feature allows the system to identify every user through their university's identity service, allows a desk assistant to check out and check in an item to/from a borrower by item id and borrower id.This feature contributes to business goal one and contains the Requirements (R07-R09)
+- F4: Safety Briefing Control - this feature allows refusal of check-out of a safety-flagged item to a borrower without a valid briefing, allows a safety officer to record a briefing for a borrower and equipment category, the system also refuses access to briefing records and loan histories if the user's role is not a desk assistant, safety officer or a manager. This feature achieves business goal 4 and includes requirements (R10-R12)
+- F5: Expiry, Overdue Reminders and Reports - this feature allows the cancellation of a reservation if the item is not collected by the deadline and makes the item available again, allows sending each borrower reminders through the notification channel, allows managers to generate a report of loans per category for a chpsen date. This feature contributes to both business goals 3 and 1 and contains requirements (R13-R15)
+**Why those features where chosen**
+The five selected features were prioritized because they address the main problems identified in the current loan process and collectively satisfy business goals BG1-BG4. They support the needs of borrowers, desk assistants, Makerspace staff, safety officers, lecturers, managers, and University IT while covering the core activities of equipment management, reservations, lending, safety compliance, and reporting. Requirements related to finance register synchronization, Makerspace-only item tracking, equipment procurement, room booking, and repair management were not included as features because they fall outside the defined scope of this version of MakerLoan. The selected features focus exclusively on managing loanable equipment and the associated lending process.
+
+### 2.3 User Classes and Characteristics
+
+This system includes several user classes with various rights and one person may belong to one or more of them.
+| User Class | Role in the System | Main Features | Characteristics and Data Access |
+|------------|-------------------|---------------|---------------------------------|
+| Student Borrower | Searches for equipment, makes reservations, and borrows items. | F2, F3 | Uses the system to find available equipment and make reservations. |
+| Staff Borrower | Uses the system to reserve and borrow equipment. Loan periods differ by borrower type (BR06). | F2, F3 | Similar usage to student borrowers. |
+| Lecturer (e.g., Prof. Hoffmann) | Reserves equipment for teaching activities and borrows equipment. | F2 (R06), F3 | May reserve multiple items for a course. |
+| Desk Assistant | Handles equipment check-out and check-in. | F3, F4 | Can view loan records, briefing records, and refusal reasons during the lending process. |
+| Makerspace Staff | Maintains equipment information and records item condition. | F1 | Responsible for keeping catalog information up to date. |
+| Safety Officer (e.g., Ms. Okafor) | Records safety briefing completion. | F4 (R11) | Maintains safety briefing records. |
+| Manager (e.g., Mr. Richter) | Reviews system activity and generates reports. | F5 (R15) | Has access to reports, overdue information, loan histories, and briefing records. |
+
+### Other Stakeholders
+
+| Stakeholder | Interest in the System |
+|------------|-----------------------|
+| Mr. Richter (Client) | Defines the system requirements and uses management reports. |
+| Mr. Becker (Finance Department) | Requires equipment to be linked to a finance register reference number (R03). |
+| University IT | Provides the university identity service used for sign-in (R07). |
+| Mr. Rossi (Student Representative) | Represents the interests of student borrowers. |
+
+### 2.4 Operating Environment
+
+Users can use this system through a web browser on university or personal devices. Desk assistants use it at the loan desk. Hosting is owned by the University IT and has not been decided yet and is listed in Appendix C, The system depends on the university identity service to sign users in and a notification channel for reminders. A prototype of this system is currently available its a browser-based demonstration with mock data, it runs in a web browser with mock data and no backend. 
+
+### 2.5 Design and Implementation Constraints
+
+This section lists the fixed limits that shape how MakerLoan is designed and built.
+
+- Borrowers are students and staff who already have university accounts .The sign-in uses the university identity service and are identified only through the identity service with no separate passwords (R07).
+- The finance department already keeps a register of the university's assets. The register reference is entered by hand no automatic exchange of data is included (R03). Items carry only a reference number to them.
+- The budget is small and fixed for this financial year, so the design can favor simple solutions over custom infrastructure.
+- The University IT has not decided the hosting rules yet refer to Appendix C for more information.
+
+### 2.6 User Documentation
+
+This section lists the help material that comes with MakerLoan. The prototype comes with a README file and a short guide to running and demonstrating it for the instructors.
+
+### 2.7 Assumptions and Dependencies
+
+This section lists assumptions made by the team and external dependencies on which MakerLoan relies. All assumptions will be confirmed with the client Mr.Richter.
+
+#### Assumptions
+
+- **A1.** The business rule values defined in BR01-BR08 are team assumptions and may be adjusted following client feedback (Section 5.5).
+- **A2.** Makerspace opening hours are fixed and known by staff, and are used when applying reservation collection rules (BR04).
+- **A3.** The use of Makerspace-only items is not tracked by MakerLoan because these items are outside the project scope (Section 1.4).
+- **A4.** Equipment availability is checked for a selected date only and does not consider the requested loan duration when determining availability (R04).
+- **A5.** Borrowers may reserve equipment that requires a safety briefing; briefing status is checked only during check-out (R10).
+- **A6.** Users access MakerLoan through a web browser on either university-provided or personal devices (Section 2.4).
+- **A7.** Reminder notifications are delivered using the notification channel described in Section 3.4.
+- **A8.** The finance register reference number entered for an item is assumed to match a valid entry in the finance department's asset register (R03).
+- **A9.** The user recieves the notifications through email.
+
+#### Dependencies
+
+- **D1.** The university identity service provided by University IT is required for user authentication (R07, Section 3.3).
+- **D2.** The finance department's asset register is required as the source of reference numbers recorded for equipment items (R03, Section 3.3).
+- **D3.** The selected notification channel is required for sending overdue reminders to borrowers (R14, Section 3.4).
+- **D4.** MakerLoan depends on infrastructure provided or approved by University IT for system deployment and hosting. The final hosting arrangement remains undecided and is documented in Appendix C.
+
+## 3. External Interface Requirements
+
+### 3.1 User Interfaces
+The user interacts with MakerLoan on screen through a web browser. The prototype is a browser-based demonstration with mock data. It includes a role switcher with the roles from 2.3, each role sees the screens for its own tasks. The prototype contains 5 main screens:
+
+- F1: item form and item detail (R01-R03)
+- F2: availability view, reservation form and lecturer course reservation (R04-R06)
+- F3: login, check-out and check-in (R07-R09)
+- F4: briefing records, the blocked check-out state and role-based views (R10-R12)
+- F5: reservation list, overdue and reminders, and the manager report (R13-R15)
+
+The prototype can be found in M1/prototype and the README file explains how to run it.
+
+### 3.2 Hardware Interfaces
+
+This version has no hardware interfaces. It runs in a web browser. It needs no special hardware of its own and uses only the standard devices users already have. R08 and R09 identify items and borrowers by ID so there are no barcode scanners, card readers or printers needed.
+
+### 3.3 Software Interfaces
+
+- The university identity service : run by the University IT and holds the accounts that borrowers already have. MakerLoan uses it to identify every user (R07) and stores no separate passwords. The university identity service provides the user ID, name, university email and user class (student, staff, lecturer, desk assistant, safety officer, manager).
+- The finance department's asset register : It is kept by the finance department. MakerLoan holds only the register's reference number for each item, entered by hand by staff (R03). There is no automatic exchange of data in either direction.
+- Notification channel (more information in SRS 3.4)
+
+The protocol and the exact user data the service provides are to be confirmed with University IT
+
+### 3.4 Communications Interfaces
+
+**The notification channel:**
+Reminders are sent by email to the borrower's university address. The prototype shows them in an on-screen log instead. They are sent on the days defined in BR08".
+**Web access:**
+Users reach MakerLoan over the web through a browser.
