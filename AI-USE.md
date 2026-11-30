@@ -56,3 +56,12 @@ Team Member: Amina Samer (Member 3)
 Purpose: Fix two check-out bugs in F3 reported in peer feedback (M1/prototype/src/features/F3/f3Logic.js and DeskCheckout.jsx).
 Output Produced: (1) canCheckout is now called only for safety-flagged items, so non-safety items no longer get refused with "Safety checks are unavailable" while F4 is missing. (2) The course end date field is now always visible on the check-out form and is required when the borrower is a lecturer.
 How Verified, Tested, or Modified: Lint and production build pass. A Node check showed a student can check out ITM-001 (non-safety), a lecturer gets due date 2026-12-20 when a course end date is given, and the safety-flagged drill still goes through canCheckout. Modifications: none.
+
+---
+
+Date: 30 Nov 2026
+Tool: Antigravity (Google)
+Team Member: Ziad Islam (Member 2)
+Purpose: Build the F2 prototype screens: Catalog / Availability view (R04), Take-home reservation form (R05), and Lecturer course reservation form (R06). AI was used only for the prototype, not for the SRS.
+Output Produced: The files in M1/prototype/src/features/F2/: F2Page.jsx, f2Logic.js, AvailabilityView.jsx, ReservationForm.jsx, CourseReservationForm.jsx, and F2.css.
+How Verified, Tested, or Modified: Lint (`npm run lint`) and production build (`npm run build`) passed with zero errors. Node unit test checks verified all business rules and edge cases: R04 availability determination on chosen date (distinguishing available items from damaged/missing items, active loans, and active reservations), R05 take-home reservation validation (rejecting pickup dates > 7 days ahead per BR02, rejecting a fourth reservation when reaching the 3 active reservations limit per BR03, rejecting Makerspace-only items, and updating the visible "x of 3" active reservations counter upon reservation creation), and R06 lecturer course reservation validation (enforcing single category, rejecting quantities > 10 units per BR05, rejecting durations > 4 weeks / 28 days per BR05, rejecting start dates > 3 months ahead per BR05, and restricting access to the Lecturer persona). Modifications: none.
