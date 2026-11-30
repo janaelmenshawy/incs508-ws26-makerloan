@@ -18,7 +18,7 @@
 
 | Name | Date | Reason for Changes | Version |
 |---|---|---|---|
-| | | | |
+|Jana Elmenshawi, Ziad Islam, Ahmed Atef, Habiba Khaled, Amina Samer, Fady Maher, Valen George |28-Nov-2026 |Initial approved release of the SRS document | 1.0 |
 ## Table of Content:
 ## 1. Introduction
 
