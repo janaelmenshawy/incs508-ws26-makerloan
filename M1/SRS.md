@@ -381,6 +381,85 @@ When the item is viewed, Then the stored reference number shall be displayed.
 
 ### 4.3 F3 Sign-in and Desk Check-out/Check-in
 
+
+#### Description
+The Sign-in and Desk Check-out/Check-in feature allows users to sign-in and desk assistants check-out and check-in items. Loan periods differ by borrower type (BR06).
+#### Priority
+High
+
+| ID | Type | Requirement |
+|----|------|-------------|
+| R07 | C | The system shall identify every user through the university's identity service (SRS 3.3) and shall not store separate passwords. |
+| R08 | FR | The system shall allow a desk assistant to check out an item to a borrower by item ID and borrower ID, recording borrower, assistant, date-time and the BR06 due date, only if the item is Take-home and its condition is Good. |
+| R09 | FR | The system shall allow a desk assistant to check in an item by item ID, recording return date-time and condition (Good, Damaged or Missing), and shall make the item available again when the condition is Good. |
+#### Functional Requirements Details
+
+##### R07
+**Requirement Type:** Constraint (C)
+
+**Description:**
+The system shall identify every user through the university's identity service (SRS 3.3) and shall not store separate passwords.
+
+**Rationale:**
+Students, staff, lecturers, and desk assistants already have university accounts and passwords; creating another password is unnecessary and means adding more data to secure for the system.
+
+**Acceptance Criteria:**
+Given a user signs in with a university account,
+When a user signs in,
+Then no password is stored.
+
+**Prototype Screen:** Login
+
+**PDRE Principles Applied:** D
+
+---
+
+##### R08
+**Requirement Type:** Functional Requirement (FR)
+
+**Description:**
+The system shall allow a desk assistant to check out an item to a borrower by item ID and borrower ID, recording borrower, assistant, date-time and the BR06 due date, only if the item is Take-home and its condition is Good.
+
+**Rationale:**
+The system must track where each item is, who has it, and its condition.
+
+**Acceptance Criteria:**
+Given a student wants to borrow an item marked Take-home, condition is Good, and the date is 1 Dec,
+When a desk assistant wants to check-out an item,
+Then the loan is recorded, and the due date is 8 Dec.
+
+Given a student wants to borrow an item marked Makerspace-only or Damaged,
+When a desk assistant goes to check-out an item,
+Then the loan is refused.
+
+**Prototype Screen:** Desk: Check-out
+
+**PDRE Principles Applied:** S, KISS, DRY (BR06)
+
+---
+
+##### R09
+**Requirement Type:** Functional Requirement (FR)
+
+**Description:**
+The system shall allow a desk assistant to check in an item by item ID, recording return date-time and condition (Good, Damaged or Missing), and shall make the item available again when the condition is Good.
+
+**Rationale:**
+Items must have accurate status, regarding if they're borrowed or not or if they're damaged or not. Damaged items must not be checked-out again.
+
+**Acceptance Criteria:**
+Given an item is returned in Good condition,
+When a desk assistant wants to check-in an item,
+Then it will be made available again.
+
+Given an item is returned Damaged,
+When a desk assistant wants to check-in an item,
+Then the item stays unavailable.
+
+**Prototype Screen:** Desk: Check-in
+
+**PDRE Principles Applied:** S, DRY (condition values from R02)
+
 ### 4.4 F4 Safety Briefing Control
 
 ### 4.5 F5 Expiry, Overdue Reminders and Reports
