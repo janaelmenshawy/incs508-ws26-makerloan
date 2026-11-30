@@ -61,65 +61,6 @@
 ## 4. System Features
 
 ### 4.1 F1 Equipment Catalog and Condition
-#### Description
-The Equipment Catalog and Condition feature allows makerspace staff to create and maintain equipment records, record equipment condition information, and associate equipment with the university asset register.
-#### Priority
-High
-
-| ID | Type | Requirement |
-|----|------|-------------|
-| R01 | FR | The system shall allow makerspace staff to create and edit an equipment item with a unique item ID, name, category, loan type (BR01) and a safety-briefing flag (yes/no). |
-| R02 | FR | The system shall allow makerspace staff to set an item's condition to Good, Damaged or Missing and attach a free-text note. |
-| R03 | C | The system shall store on each item the reference number of the university's official asset register, entered manually by staff, and shall not exchange data with that register automatically. |
-#### Functional Requirements Details
-
-##### R01
-**Requirement Type:** Functional Requirement (FR)
-
-**Description:**
-The system shall allow makerspace staff to create and edit an equipment item with a unique item ID, name, category, loan type (BR01) and a safety-briefing flag (yes/no).
-
-**Rationale:**
-The makerspace requires a single equipment catalogue that acts as the authoritative source of equipment information. Creation and editing are restricted to makerspace staff responsible for maintaining the catalogue.
-
-**Acceptance Criteria:**
-Given a makerspace staff user is signed in and item ID "DRILL-01" does not exist,
-When the user submits the Item Form,
-Then the item shall be stored and displayed in the catalogue.
-
-Given an item with ID "DRILL-01" already exists,
-When the user attempts to create another item with the same ID,
-Then the system shall display a duplicate-ID error and shall not save the item.
-
----
-
-##### R02
-**Requirement Type:** Functional Requirement (FR)
-
-**Description:**
-The system shall allow makerspace staff to set an item's condition to Good, Damaged or Missing and attach a free-text note.
-
-**Rationale:**
-The project scope limits repair functionality to recording equipment condition rather than managing repairs.
-
-**Acceptance Criteria:**
-Given an item with condition "Good",
-When the user changes the condition to "Damaged" and enters a note,
-Then the system shall store and display the updated condition and note.
-
----
-
-##### R03
-**Requirement Type:** Constraint (C)
-
-**Description:**
-The system shall store on each item the reference number of the university's official asset register, entered manually by staff, and shall not exchange data with that register automatically.
-
-**Rationale:**
-The university requires equipment items to be associated with their official finance asset register reference number while avoiding unnecessary external system dependencies.
-
-**Acceptance Criteria:**
-Given a makerspace staff user is editing an item,
 
 ### 4.2 F2 Availability and Reservations
 
@@ -140,10 +81,6 @@ Given a makerspace staff user is editing an item,
 ### 5.4 Software Quality Attributes
 
 ### 5.5 Business Rules
-
-| ID | Business Rule |
-|----|---------------|
-| BR01 | Loan type shall be either "Take-home" or "Makerspace-only". |
 
 ## 6. Other Requirements
 
@@ -348,3 +285,92 @@ The protocol and the exact user data the service provides are to be confirmed wi
 Reminders are sent by email to the borrower's university address. The prototype shows them in an on-screen log instead. They are sent on the days defined in BR08".
 **Web access:**
 Users reach MakerLoan over the web through a browser.
+## 4. System Features
+
+### 4.1 F1 Equipment Catalog and Condition
+
+
+#### Description
+The Equipment Catalog and Condition feature allows makerspace staff to create and maintain equipment records, record equipment condition information, and associate equipment with the university asset register.
+#### Priority
+High
+
+| ID | Type | Requirement |
+|----|------|-------------|
+| R01 | FR | The system shall allow makerspace staff to create and edit an equipment item with a unique item ID, name, category, loan type (BR01) and a safety-briefing flag (yes/no). |
+| R02 | FR | The system shall allow makerspace staff to set an item's condition to Good, Damaged or Missing and attach a free-text note. |
+| R03 | C | The system shall store on each item the reference number of the university's official asset register, entered manually by staff, and shall not exchange data with that register automatically. |
+#### Functional Requirements Details
+
+##### R01
+**Requirement Type:** Functional Requirement (FR)
+
+**Description:**
+The system shall allow makerspace staff to create and edit an equipment item with a unique item ID, name, category, loan type (BR01) and a safety-briefing flag (yes/no).
+
+**Rationale:**
+The makerspace requires a single equipment catalogue that acts as the authoritative source of equipment information. Creation and editing are restricted to makerspace staff responsible for maintaining the catalogue.
+
+**Acceptance Criteria:**
+Given a makerspace staff user is signed in and item ID "DRILL-01" does not exist,
+When the user submits the Item Form,
+Then the item shall be stored and displayed in the catalogue.
+
+Given an item with ID "DRILL-01" already exists,
+When the user attempts to create another item with the same ID,
+Then the system shall display a duplicate-ID error and shall not save the item.
+
+---
+
+##### R02
+**Requirement Type:** Functional Requirement (FR)
+
+**Description:**
+The system shall allow makerspace staff to set an item's condition to Good, Damaged or Missing and attach a free-text note.
+
+**Rationale:**
+The project scope limits repair functionality to recording equipment condition rather than managing repairs.
+
+**Acceptance Criteria:**
+Given an item with condition "Good",
+When the user changes the condition to "Damaged" and enters a note,
+Then the system shall store and display the updated condition and note.
+
+---
+
+##### R03
+**Requirement Type:** Constraint (C)
+
+**Description:**
+The system shall store on each item the reference number of the university's official asset register, entered manually by staff, and shall not exchange data with that register automatically.
+
+**Rationale:**
+The university requires equipment items to be associated with their official finance asset register reference number while avoiding unnecessary external system dependencies.
+
+**Acceptance Criteria:**
+Given a makerspace staff user is editing an item,
+
+
+### 4.2 F2 Availability and Reservations
+
+### 4.3 F3 Sign-in and Desk Check-out/Check-in
+
+### 4.4 F4 Safety Briefing Control
+
+### 4.5 F5 Expiry, Overdue Reminders and Reports
+
+## 5. Other Nonfunctional Requirements
+
+### 5.1 Performance Requirements
+
+### 5.2 Safety Requirements
+
+### 5.3 Security Requirements
+
+### 5.4 Software Quality Attributes
+
+### 5.5 Business Rules
+
+| ID | Business Rule |
+|----|---------------|
+| BR01 | Loan type shall be either "Take-home" or "Makerspace-only". |
