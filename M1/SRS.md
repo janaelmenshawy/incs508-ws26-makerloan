@@ -370,6 +370,98 @@ When the item is viewed, Then the stored reference number shall be displayed.
 ### 4.4 F4 Safety Briefing Control
 
 ### 4.5 F5 Expiry, Overdue Reminders and Reports
+#### Description
+The Expiry, Overdue Reminders and Reports feature handles reservations that are not collected on time, sends reminders to borrowers about returning items, and allows the manager to generate reports showing loans, overdue returns, and items that are Damaged or Missing.
+
+#### Priority
+High
+
+| ID | Type | Requirement |
+|----|------|-------------|
+| R13 | FR | The system shall cancel a reservation not collected by the BR04 deadline and make the item available again. |
+| R14 | FR | The system shall send each borrower the BR08 reminders through the borrower's notification channel (SRS 3.4). |
+| R15 | FR | The system shall allow the manager to generate, for a chosen date range, a report of loans per category, the number of overdue returns, and the items marked Damaged or Missing. |
+
+#### Functional Requirements Details
+
+##### R13
+**Requirement Type:** Functional Requirement (FR)
+
+**Description:**
+
+The system shall automatically cancel a reservation if the borrower does not collect the item before the BR04 deadline and make the item available for other borrowers.
+
+**Rationale:**
+
+When a borrower does not collect a reserved item on time, the item remains unavailable to others. Since staff may not always notice these cases, automatically cancelling expired reservations helps keep the item's availability updated and avoids the need for staff to check manually (BG1, BG2).
+
+**Acceptance Criteria:**
+
+Given a reservation for a Take-home item that has not been collected,
+
+When the BR04 deadline on the pickup day passes,
+
+Then the reservation status changes to Expired and the item becomes available again.
+
+Given a reservation that has already been collected,
+
+When the BR04 deadline passes,
+
+Then the reservation is not expired and the item remains unavailable.
+
+---
+
+##### R14
+**Requirement Type:** Functional Requirement (FR)
+
+**Description:**
+
+The system shall send borrowers the reminders defined in BR08 through email to their university email addresses (SRS 3.4).
+
+**Rationale:**
+
+Currently, staff have to follow up with borrowers manually when items are overdue. Sending automatic reminders before and after the due date helps borrowers remember to return items on time and reduces the number of overdue or lost items without requiring staff to contact each borrower manually (BG3).
+
+**Acceptance Criteria:**
+
+Given a loan that has not been returned,
+
+When one of the reminder days defined in BR08 is reached,
+
+Then the system sends a reminder to the borrower through the notification channel specified in SRS 3.4 and saves it in the reminder log.
+
+Given a loan that has already been returned,
+
+When another reminder day defined in BR08 is reached,
+
+Then the system does not send any further reminders for that loan.
+
+---
+
+##### R15
+**Requirement Type:** Functional Requirement (FR)
+
+**Description:**
+
+The system shall allow the manager to generate a report for a selected date range. The report shall show the number of loans per category, the number of overdue returns, and the items marked as Damaged or Missing.
+
+**Rationale:**
+
+The manager, Mr. Richter, needs to see how the equipment is being used and identify any problems, such as overdue returns or damaged and missing items. This report can also help him review equipment usage at the end of a semester and make better decisions about the equipment and budget (case, First Questions, question 6). It also supports the goal of reducing overdue and lost items (BG3).
+
+**Acceptance Criteria:**
+
+Given a manager who is signed in and loans recorded within a selected date range,
+
+When the manager selects the date range and generates the report,
+
+Then the system displays the number of loans per category, the number of overdue returns, and a list of items marked as Damaged or Missing.
+
+Given a selected date range with no recorded loans,
+
+When the manager generates the report,
+
+Then the system displays that no loans were found for the selected period.
 
 ## 5. Other Nonfunctional Requirements
 
