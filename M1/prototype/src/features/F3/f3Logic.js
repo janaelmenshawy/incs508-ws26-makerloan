@@ -50,10 +50,12 @@ export function validateCheckout({ data, itemId, borrowerId, assistant, today, c
     return { ok: false, reason: 'The course end date is before today.' }
   }
 
-  // Member 4's safety rule (R10). Always asked before a check-out is completed.
-  const safety = canCheckout(item, borrower)
-  if (!safety.allowed) {
-    return { ok: false, safety: true, reason: safety.reason }
+  // Member 4's safety rule (R10). Only safety-flagged items need a briefing check.
+  if (item.requiresBriefing) {
+    const safety = canCheckout(item, borrower)
+    if (!safety.allowed) {
+      return { ok: false, safety: true, reason: safety.reason }
+    }
   }
   return { ok: true, item, borrower, dueOn }
 }

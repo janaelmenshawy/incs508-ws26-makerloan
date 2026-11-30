@@ -53,13 +53,12 @@ export default function DeskCheckout() {
           </label>
           {borrower && <small> {borrower.name} ({borrower.role})</small>}
         </p>
-        {isLecturer && (
-          <p>
-            <label>Course end date{' '}
-              <input type="date" value={courseEnd} onChange={e => setCourseEnd(e.target.value)} />
-            </label>
-          </p>
-        )}
+        <p>
+          <label>Course end date{' '}
+            <input type="date" value={courseEnd} onChange={e => setCourseEnd(e.target.value)} />
+          </label>
+          <small> {isLecturer ? 'Required: this is the lecturer\'s due date.' : 'Only used for lecturer course loans.'}</small>
+        </p>
         <p>
           Due date: <strong>{due ?? (isLecturer ? 'enter course end date' : 'enter a borrower ID')}</strong>
           {' '}<small>(lecturer course loan = course end date; staff = 14 days; student = 7 days)</small>

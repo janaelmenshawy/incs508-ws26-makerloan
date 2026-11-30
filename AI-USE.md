@@ -47,3 +47,12 @@ Team Member: Amina Samer (Member 3)
 Purpose: Build the F3 prototype screens: Login (R07), Desk: Check-out (R08) and Desk: Check-in (R09). AI was used only for the prototype, not for the SRS.
 Output Produced: The files in M1/prototype/src/features/F3/: F3Page.jsx, Login.jsx, DeskCheckout.jsx, DeskCheckin.jsx and f3Logic.js.
 How Verified, Tested, or Modified: Lint and production build pass. Node checks of f3Logic.js with a stub for canCheckout covered: success for a student (due 7 days), staff (14 days) and lecturer (course end date, required), refusal for Makerspace-only, Damaged and already-loaned items, and check-in with Damaged updating the item condition. Modifications: none.
+
+---
+
+Date: 30 Nov 2026
+Tool: Claude Code (Anthropic)
+Team Member: Amina Samer (Member 3)
+Purpose: Fix two check-out bugs in F3 reported in peer feedback (M1/prototype/src/features/F3/f3Logic.js and DeskCheckout.jsx).
+Output Produced: (1) canCheckout is now called only for safety-flagged items, so non-safety items no longer get refused with "Safety checks are unavailable" while F4 is missing. (2) The course end date field is now always visible on the check-out form and is required when the borrower is a lecturer.
+How Verified, Tested, or Modified: Lint and production build pass. A Node check showed a student can check out ITM-001 (non-safety), a lecturer gets due date 2026-12-20 when a course end date is given, and the safety-flagged drill still goes through canCheckout. Modifications: none.
