@@ -591,6 +591,8 @@ Availability expectations, usability goals for desk assistants and borrowers, an
 | BR07 | A safety briefing remains valid for 12 months for each equipment category. | R10 |
 | BR08 | Reminder notifications are sent 1 day before the due date and on each of the 3 days following the due date. | R14 |
 
+The values in this table are team assumptions pending confirmation with Mr. Richter.
+
 ## 6. Other Requirements
 
 No additional requirements have been identified for this version of MakerLoan.
