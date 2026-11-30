@@ -150,7 +150,21 @@ Readers who are new to the project should begin with **Section 1.4 (Product Scop
 ### 1.4. Product Scope
 
 MakerLoan is an equipment loan management system that addresses the problems of tracking borrowed equipment and maintaining accurate borrower records. 
-It enables users to know at any time where each item is (BG1) by maintaining an Equipment Catalog that includes every item's Condition(F1) and report desk check-ins and check-outs (F3), Lets borrowers check availability and reserve equipment (BG2) through an availability and reservation section that for every item shows whether it's Available or not with the reason(F2). The system also enables users to reduce overdue and lost equipment (BG3) through  An Overdue List / Reminders screen. A Manager has a Report screen with a date range showing loans per category, the overdue count and the list of Damaged or Missing items. (F5). The system makes sure safety-relevant equipment is only used by people who are allowed to use it (BG4) by providing a blocked state at check-out in case the user has no valid briefing for that category (F4).
+
+The system supports four business goals.
+
+- BG1: Know at any time where each item is.
+- BG2: Allow borrowers to check availability and reserve equipment.
+- BG3: Reduce overdue and lost equipment.
+- BG4: Ensure safety-relevant equipment is used only by authorized borrowers.
+
+The system supports BG1 by maintaining an Equipment Catalog that includes every item's Condition(F1) and report desk check-ins and check-outs (F3)
+
+The system supports BG2 through an availability and reservation section (F2).
+
+The system supports BG3 through  An Overdue List / Reminders screen. A Manager has a Report screen with a date range showing loans per category, the overdue count and the list of Damaged or Missing items. (F5). 
+
+The system supports BG4 by providing a blocked state at check-out in case the user has no valid briefing for that category (F4).
 
 **In scope:**
 
