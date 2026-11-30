@@ -447,7 +447,7 @@ The system shall allow the manager to generate a report for a selected date rang
 
 **Rationale:**
 
-The manager, Mr. Richter, needs to see how the equipment is being used and identify any problems, such as overdue returns or damaged and missing items. This report can also help him review equipment usage at the end of a semester and make better decisions about the equipment and budget (case, First Questions, question 6). It also supports the goal of reducing overdue and lost items (BG3).
+The manager requires reporting information about equipment usage, overdue returns, and damaged or missing items to support oversight of the Makerspace.
 
 **Acceptance Criteria:**
 
