@@ -136,7 +136,7 @@ This SRS is intended for stakeholders, developers, and academic evaluators invol
 |-----------|---------|---------------------|
 | **Instructor and TA** | Evaluate and grade the project requirements and documentation quality. | Entire document, with particular attention to Section 4 (System Features) and the traceability tables. |
 | **Mr. Richter (Client)** | Review and approve the project scope, assumptions, business rules, and overall system functionality. | Section 1.4 (Product Scope), Section 2.2 (Product Functions), Section 2.7 (Assumptions and Dependencies), Section 4 (System Features), Section 5.5 (Business Rules), and Appendix C (To-Be-Determined List). |
-| **Desk Student Assistants** | Understand the check-in and check-out procedures performed at the makerspace desk. | Section 4.3 (F3) and Section 4.4 (F4). |
+| **Desk Student Assistants** | Understand the check-in and check-out procedures performed at the Makerspace desk. | Section 4.3 (F3) and Section 4.4 (F4). |
 | **Prof. Hoffmann** | Review lecturer reservation functionality and the rules governing course reservations. | Section 4.2 (F2) and Section 5.5 (Business Rules), particularly BR05. |
 | **Ms. Okafor** | Review requirements related to recording borrower briefings and determining access to safety-flagged equipment. | Section 4.4 (F4) and the related business rules in Section 5.5. |
 | **Mr. Becker** | Review the system's link to the finance register and the related requirements. | Section 3.3 (Software Interfaces) and Section 4.1 (F1), including Requirement R03. |
@@ -171,6 +171,15 @@ It enables users to to know at any time where each item is (BG1) by maintaining 
 
 This version focuses exclusively on the management of loanable equipment and the associated reservation, borrowing, return, overdue, and reporting processes.
 
+### 1.5 References
+
+
+| Ref | Document | Source |
+|------|----------|---------|
+| REF-01 | SRS Template IEEE| Course Material |
+| REF-02 | MakerLoan Project Description | Course Material |
+| REF-03 | INCS508 Project Requirements and Deliverables | Course Material |
+
 ## 2. Overall Description
 
 ### 2.1 Product Perspective
@@ -184,7 +193,7 @@ The primary user groups of MakerLoan are borrowers, desk assistants, Makerspace 
 
 The system's overall function includes knowing where items are at all times, letting borrowers check and reserve items, controlling who can borrow safety equipment and handling overdue items and reports.
 **The system features:**
-- F1: Equipment Catalog and Condition - this feature aims to allow makerspace staff to create equipment, manage them through a list containing all equipment including their condition (Good, Damaged, Missing) and a note, the system also stores on each item the refrence number of the university's official asset register. This contributes to the first business goal, this feature also contains Requirements (R01-R03)
+- F1: Equipment Catalog and Condition - this feature aims to allow Makerspace staff to create equipment, manage them through a list containing all equipment including their condition (Good, Damaged, Missing) and a note, the system also stores on each item the refrence number of the university's official asset register. This contributes to the first business goal, this feature also contains Requirements (R01-R03)
 - F2: Availability and Reservations - this feature aims to show a signed-n borrower whether an item is available on a chosen date, allow a student/ staff member to reserve an available take-home item for pickup and allows lecturers to reserve a quantity of items of one category for a course date range. This feature satisfies business goal two and contains the Requirements (R04-R06)
 - F3: Sign-in and Desk Check-out/Check-in - this feature allows the system to identify every user through their university's identity service, allows a desk assistant to check out and check in an item to/from a borrower by item id and borrower id.This feature contributes to business goal one and contains the Requirements (R07-R09)
 - F4: Safety Briefing Control - this feature allows refusal of check-out of a safety-flagged item to a borrower without a valid briefing, allows a safety officer to record a briefing for a borrower and equipment category, the system also refuses access to briefing records and loan histories if the user's role is not a desk assistant, safety officer or a manager. This feature achieves business goal 4 and includes requirements (R10-R12)
@@ -245,8 +254,8 @@ This section lists assumptions made by the team and external dependencies on whi
 - **A6.** Users access MakerLoan through a web browser on either university-provided or personal devices (Section 2.4).
 - **A7.** Reminder notifications are delivered using the notification channel described in Section 3.4.
 - **A8.** The finance register reference number entered for an item is assumed to match a valid entry in the finance department's asset register (R03).
-- **A9.** The user recieves the notifications through email.
-- **A10.** Borrower identity, loan history and briefing records are assumed to be sensetive data.
+- **A9.** The user receives the notifications through email.
+- **A10.** Borrower identity, loan history and briefing records are assumed to be sensitive data.
 #### Dependencies
 
 - **D1.** The university identity service provided by University IT is required for user authentication (R07, Section 3.3).
@@ -291,14 +300,14 @@ Users reach MakerLoan over the web through a browser.
 
 
 #### Description
-The Equipment Catalog and Condition feature allows makerspace staff to create and maintain equipment records, record equipment condition information, and associate equipment with the university asset register.
+The Equipment Catalog and Condition feature allows Makerspace staff to create and maintain equipment records, record equipment condition information, and associate equipment with the university asset register.
 #### Priority
 High
 
 | ID | Type | Requirement |
 |----|------|-------------|
-| R01 | FR | The system shall allow makerspace staff to create and edit an equipment item with a unique item ID, name, category, loan type (BR01) and a safety-briefing flag (yes/no). |
-| R02 | FR | The system shall allow makerspace staff to set an item's condition to Good, Damaged or Missing and attach a free-text note. |
+| R01 | FR | The system shall allow Makerspace staff to create and edit an equipment item with a unique item ID, name, category, loan type (BR01) and a safety-briefing flag (yes/no). |
+| R02 | FR | The system shall allow Makerspace staff to set an item's condition to Good, Damaged or Missing and attach a free-text note. |
 | R03 | C | The system shall store on each item the reference number of the university's official asset register, entered manually by staff, and shall not exchange data with that register automatically. |
 #### Functional Requirements Details
 
@@ -306,13 +315,13 @@ High
 **Requirement Type:** Functional Requirement (FR)
 
 **Description:**
-The system shall allow makerspace staff to create and edit an equipment item with a unique item ID, name, category, loan type (BR01) and a safety-briefing flag (yes/no).
+The system shall allow Makerspace staff to create and edit an equipment item with a unique item ID, name, category, loan type (BR01) and a safety-briefing flag (yes/no).
 
 **Rationale:**
-The makerspace requires a single equipment catalogue that acts as the authoritative source of equipment information. Creation and editing are restricted to makerspace staff responsible for maintaining the catalogue.
+The Makerspace requires a single equipment catalogue that acts as the authoritative source of equipment information. Creation and editing are restricted to Makerspace staff responsible for maintaining the catalogue.
 
 **Acceptance Criteria:**
-Given a makerspace staff user is signed in and item ID "DRILL-01" does not exist,
+Given a Makerspace staff user is signed in and item ID "DRILL-01" does not exist,
 When the user submits the Item Form,
 Then the item shall be stored and displayed in the catalogue.
 
@@ -326,7 +335,7 @@ Then the system shall display a duplicate-ID error and shall not save the item.
 **Requirement Type:** Functional Requirement (FR)
 
 **Description:**
-The system shall allow makerspace staff to set an item's condition to Good, Damaged or Missing and attach a free-text note.
+The system shall allow Makerspace staff to set an item's condition to Good, Damaged or Missing and attach a free-text note.
 
 **Rationale:**
 The project scope limits repair functionality to recording equipment condition rather than managing repairs.
@@ -348,7 +357,7 @@ The system shall store on each item the reference number of the university's off
 The university requires equipment items to be associated with their official finance asset register reference number while avoiding unnecessary external system dependencies.
 
 **Acceptance Criteria:**
-Given a makerspace staff user is editing an item,
+Given a Makerspace staff user is editing an item,
 
 
 ### 4.2 F2 Availability and Reservations
@@ -402,15 +411,17 @@ Availability expectations, usability goals for desk assistants and borrowers, an
 
 ## 6. Other Requirements
 
+No additional requirements have been identified for this version of MakerLoan.
+
 ## Appendix A: Glossary
 
 - Active Reservation: A reservation that is still waiting to be collected and has not been cancelled or expired and has not been converted into a loan.
 
-- Assset Register: An external system that stores official records of makerspace equipment and inventory.
+- Asset Register: An external system that stores official records of Makerspace equipment and inventory.
 
 - Borrower: A person who's authorized to borrow items from the system including students, lecturers and staff members.
 
-- Briefing: Training profivded for an equipment category to confirm safe and correct use.
+- Briefing: Training provided for an equipment category to confirm safe and correct use.
 
 - Category: A group of items that share the same characteristics or borrowing rules.
 
@@ -420,9 +431,9 @@ Availability expectations, usability goals for desk assistants and borrowers, an
 
 - Condition (Good, Damaged, Missing): The recorded state of an item.
 
-- Desk Assistant: one of Makerspace's staff members whos responsible for routine loaning and reservation activities.
+- Desk Assistant: one of Makerspace's staff members who's responsible for routine loaning and reservation activities.
 
-- Expired Reservation: A reservation thats no longer available because it was not collected within the allowed period of time.
+- Expired Reservation: A reservation that's no longer available because it was not collected within the allowed period of time.
 
 - Loan: The record of an item being issued to a borrower for a limited period.
 
