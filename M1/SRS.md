@@ -404,6 +404,54 @@ Availability expectations, usability goals for desk assistants and borrowers, an
 
 ## Appendix A: Glossary
 
+- Active Reservation: A reservation that is still waiting to be collected and has not been cancelled or expired and has not been converted into a loan.
+
+- Assset Register: An external system that stores official records of makerspace equipment and inventory.
+
+- Borrower: A person who's authorized to borrow items from the system including students, lecturers and staff members.
+
+- Briefing: Training profivded for an equipment category to confirm safe and correct use.
+
+- Category: A group of items that share the same characteristics or borrowing rules.
+
+- Check-in: The process of returning a borrowed item to the Makerspace.
+
+- Check-out: The process of issuing an item to a borrower.
+
+- Condition (Good, Damaged, Missing): The recorded state of an item.
+
+- Desk Assistant: one of Makerspace's staff members whos responsible for routine loaning and reservation activities.
+
+- Expired Reservation: A reservation thats no longer available because it was not collected within the allowed period of time.
+
+- Loan: The record of an item being issued to a borrower for a limited period.
+
+- MakerSpace Staff:	staff members who are responsible for operating, supporting, and administering Makerspace services.
+ 
+- MakerSpace-only: An item that may only be used within the Makerspace but cannot be checked out.
+
+- Notification Channel:	A communication method used to send messages, reminders, or alerts to users.
+
+- Overdue: the status of a loan whose due date has passed and has not yet been checked in.
+
+- Safety Officer:	A staff member responsible for approving, monitoring, and enforcing safety-related procedures.
+
+- Safety-flagged Item:	An item that requires additional safety controls, authorization, or training before use.
+
+- University Identity Service: The external authentication service used to verify user identities and access rights.
+
 ## Appendix B: Analysis Models
 
+No analysis models are included in this SRS.
+
 ## Appendix C: To Be Determined List
+
+## Appendix C: To Be Determined List
+
+| ID | Item | Reason |
+|----|------|--------|
+| TBD-01 | Final hosting environment approved by University IT | University IT has not yet decided the hosting arrangement for MakerLoan (Sections 2.4, 2.5, D4). |
+| TBD-02 | Authentication protocol details provided by the University Identity Service | The exact details and data fields supplied by the service have not yet been confirmed (Section 3.3). |
+| TBD-03 | Availability, usability, and maintainability targets | The client has not defined measurable quality attribute goals (Section 5.4). |
+| TBD-04 | Confirmation of business rule values BR01-BR08 | Current values are team assumptions pending client approval (Assumption A1). |
+| TBD-05 | Final notification service implementation | The prototype uses an on-screen log, while the production version is expected to use email (Sections 2.7, 3.4). |
