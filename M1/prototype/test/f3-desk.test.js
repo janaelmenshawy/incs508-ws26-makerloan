@@ -92,7 +92,7 @@ describe('R09 item overview and CSV', () => {
   })
   it('the overview screen is restricted to desk assistants and the manager', () => {
     const src = readFileSync(new URL('../src/screens/screens.js', import.meta.url), 'utf8')
-    assert.match(src, /overview[\s\S]*roles: \[ROLES\.ASSISTANT, ROLES\.MANAGER\]/)
+    assert.match(src, /id: 'overview'[^\n]*roles: \[ROLES\.ASSISTANT, ROLES\.MANAGER\]/)
   })
 })
 

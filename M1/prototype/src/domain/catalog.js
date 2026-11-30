@@ -72,6 +72,13 @@ export function searchItems(state, { query = '', category = '' } = {}, today) {
   return results
 }
 
+// R03: the same search with its duration, shown on the Catalog screen.
+export function searchItemsTimed(state, filters, today) {
+  const t0 = globalThis.performance.now()
+  const results = searchItems(state, filters, today)
+  return { results, timing: globalThis.performance.now() - t0 }
+}
+
 export function categories(state) {
   return [...new Set(state.items.map(i => i.category))].sort()
 }
