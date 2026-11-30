@@ -38,3 +38,12 @@ How Verified, Tested, or Modified: Codex ran `npm ci`, `npm run dev`, `npm run l
 Recorded: 29 Nov 2026. Codex added this entry at Member 6's request.
 
 ---
+
+---
+
+Date: 30 Nov 2026
+Tool: Claude Code (Anthropic)
+Team Member: Amina Samer (Member 3)
+Purpose: Build the F3 prototype screens: Login (R07), Desk: Check-out (R08) and Desk: Check-in (R09). AI was used only for the prototype, not for the SRS.
+Output Produced: The files in M1/prototype/src/features/F3/: F3Page.jsx, Login.jsx, DeskCheckout.jsx, DeskCheckin.jsx and f3Logic.js.
+How Verified, Tested, or Modified: Lint and production build pass. Node checks of f3Logic.js with a stub for canCheckout covered: success for a student (due 7 days), staff (14 days) and lecturer (course end date, required), refusal for Makerspace-only, Damaged and already-loaned items, and check-in with Damaged updating the item condition. Modifications: none.
