@@ -379,6 +379,79 @@ When the item is viewed, Then the stored reference number shall be displayed.
 
 ### 4.2 F2 Availability and Reservations
 
+#### Description
+The Availability and Reservations feature allows signed-in borrowers to check equipment availability for a chosen date, enables students and staff members to reserve available Take-home equipment within defined advance windows and limits, and allows lecturers to place bulk course reservations for instructional needs.
+
+#### Priority
+High
+
+| ID | Type | Requirement |
+|----|------|-------------|
+| R04 | FR | The system shall show a signed-in borrower whether an item is available on a chosen date, where available means condition Good and no loan or reservation overlapping that date. |
+| R05 | FR | The system shall allow a student or staff member to reserve an available Take-home item for a pickup date within the BR02 window, up to the BR03 limit. |
+| R06 | FR | The system shall allow a lecturer to reserve a quantity of items of one category for a course date range within the BR05 limits. |
+
+#### Functional Requirements Details
+
+##### R04
+**Requirement Type:** Functional Requirement (FR)
+
+**Description:**
+The system shall show a signed-in borrower whether an item is available on a chosen date, where available means condition Good and no loan or reservation overlapping that date.
+
+**Rationale:**
+Currently, borrowers frequently visit the loan desk only to find that required equipment is damaged or already on loan. Providing clear availability status on a selected date allows borrowers to plan ahead and eliminates unnecessary desk visits (BG2). A single consistent definition of availability ensures predictability across the system.
+
+**Acceptance Criteria:**
+Given an equipment item with condition "Good" and no active loan or reservation on the selected date,
+When a signed-in borrower selects the date in the availability view,
+Then the system shall display the item as "Available".
+
+Given an equipment item whose condition is "Damaged" or "Missing", or that has an active loan or reservation on the selected date,
+When a signed-in borrower selects the date in the availability view,
+Then the system shall display the item as "Unavailable" along with the specific reason.
+
+---
+
+##### R05
+**Requirement Type:** Functional Requirement (FR)
+
+**Description:**
+The system shall allow a student or staff member to reserve an available Take-home item for a pickup date within the BR02 window, up to the BR03 limit.
+
+**Rationale:**
+Allowing open-ended reservations causes equipment to be locked up indefinitely without being collected. Restricting individual reservations to Take-home items, enforcing a maximum 7-day advance booking window (BR02), and capping active reservations at 3 per borrower (BR03) prevents hoarding and ensures fair equipment distribution among borrowers (BG2).
+
+**Acceptance Criteria:**
+Given a signed-in student or staff borrower with fewer than 3 active reservations and an available Take-home item,
+When the borrower submits a reservation with a pickup date at most 7 days after the reservation date (BR02),
+Then the system shall create the reservation with status "Active" and record the reservation against the borrower's account.
+
+Given a signed-in student or staff borrower,
+When the borrower selects a pickup date more than 7 days ahead or already holds 3 active reservations (BR03),
+Then the system shall reject the reservation and display an error message explaining the violated limit.
+
+---
+
+##### R06
+**Requirement Type:** Functional Requirement (FR)
+
+**Description:**
+The system shall allow a lecturer to reserve a quantity of items of one category for a course date range within the BR05 limits.
+
+**Rationale:**
+Lecturers require guaranteed sets of equipment for scheduled courses and laboratory sessions. Defining structured course reservations with explicit boundaries—a single category, at most 10 units, maximum duration of 4 weeks, and placed at most 3 months in advance (BR05)—supports instructional planning without allowing unrestricted reservations to exhaust Makerspace inventory (BG2).
+
+**Acceptance Criteria:**
+Given a signed-in lecturer,
+When the lecturer submits a course reservation for one equipment category, up to 10 units, for a duration of at most 4 weeks, and with a start date within 3 months of the reservation date (BR05),
+Then the system shall record the course reservation with status "Active".
+
+Given a signed-in lecturer,
+When the lecturer attempts to reserve more than 10 units, a duration exceeding 4 weeks, or a date range starting more than 3 months ahead,
+Then the system shall reject the reservation and display an error specifying which BR05 limit was exceeded.
+
+
 ### 4.3 F3 Sign-in and Desk Check-out/Check-in
 
 ### 4.4 F4 Safety Briefing Control
