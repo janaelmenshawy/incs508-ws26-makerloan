@@ -6,8 +6,7 @@ import { withGeneratedItems } from '../src/domain/seed.js'
 import { IDS, TODAY, must, plus, run, seeded } from './helpers.js'
 
 const newItem = {
-  id: 'CA-100', name: 'Nikon Z50 camera', category: 'Cameras', loanType: 'take-home',
-  safetyRelevant: false, condition: 'Good', assetNumber: 'FIN-9100',
+  id: 'CA-100', name: 'Nikon Z50 camera', category: 'Cameras', loanType: 'take-home', condition: 'Good', assetNumber: 'FIN-9100',
 }
 
 describe('R01 create and edit item records', () => {
@@ -16,7 +15,7 @@ describe('R01 create and edit item records', () => {
     s = must(s, 'saveItem', { actorId: IDS.richter, item: { ...newItem, condition: 'Damaged' } })
     const saved = s.items.find(i => i.id === 'CA-100')
     assert.deepEqual(
-      { id: saved.id, name: saved.name, category: saved.category, loanType: saved.loanType, safetyRelevant: saved.safetyRelevant, condition: saved.condition, assetNumber: saved.assetNumber },
+      { id: saved.id, name: saved.name, category: saved.category, loanType: saved.loanType, condition: saved.condition, assetNumber: saved.assetNumber },
       { ...newItem, condition: 'Damaged' },
     )
   })

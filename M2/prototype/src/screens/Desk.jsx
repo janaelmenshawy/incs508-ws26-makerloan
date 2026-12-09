@@ -24,7 +24,7 @@ export function DeskCheckout({ user }) {
 
   return (
     <section>
-      <ScreenHeader title="Desk check-out" reqs="R07 R12 R15">Enter or scan the item ID and the borrower's university ID.</ScreenHeader>
+      <ScreenHeader title="Desk check-out" reqs="R07 R12">Enter or scan the item ID and the borrower's university ID.</ScreenHeader>
       <form className="card form-grid" onSubmit={submit} aria-label="Check-out">
         <Field label="Item ID"><input autoFocus value={itemId} onChange={e => setItemId(e.target.value)} placeholder="e.g. EK-001" required /></Field>
         <Field label="Borrower university ID"><input value={borrowerId} onChange={e => setBorrowerId(e.target.value)} placeholder="e.g. s1001" required /></Field>

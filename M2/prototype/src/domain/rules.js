@@ -1,6 +1,6 @@
-// Single source of truth for every business-rule value (SRS 5.5, BR-01 to BR-05).
+// Single source of truth for business-rule values (SRS 5.5, BR-01 to BR-04).
 // Requirements and screens read these values from state.settings, never as literals (DRY, SRS 1.2).
-// R13: the manager edits BR-01 to BR-04 at runtime; BR-05 is owned by the safety officer.
+// R13: the manager edits BR-01 to BR-04 at runtime.
 
 export const ROLES = Object.freeze({
   STUDENT: 'student',
@@ -8,7 +8,6 @@ export const ROLES = Object.freeze({
   LECTURER: 'lecturer',
   ASSISTANT: 'assistant',
   MANAGER: 'manager',
-  SAFETY: 'safety',
 })
 
 export const BORROWER_ROLES = Object.freeze([ROLES.STUDENT, ROLES.STAFF, ROLES.LECTURER])
@@ -19,7 +18,6 @@ export const ROLE_LABELS = Object.freeze({
   lecturer: 'Lecturer',
   assistant: 'Desk assistant',
   manager: 'Manager',
-  safety: 'Safety officer',
 })
 
 export const LOAN_TYPES = Object.freeze({ TAKE_HOME: 'take-home', MAKERSPACE_ONLY: 'makerspace-only' })
@@ -37,7 +35,6 @@ export const DEFAULT_SETTINGS = Object.freeze({
   'BR-02': { student: 3, staff: 5, lecturer: 15 },
   'BR-03': { maxLeadDays: 14, holdDaysAfterPickup: 1, holdUntilTime: '12:00' },
   'BR-04': { reminderDaysBefore: 1, overdueAfterDays: 1, repeatEveryDays: 3, lostAfterDays: 21 },
-  'BR-05': { validityMonths: 12, categories: ['Power tools'] },
 })
 
 // Fields the manager may change on the Rule settings screen (R13): BR-01 to BR-04 only.

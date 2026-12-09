@@ -8,7 +8,6 @@ import NoticeLog from './NoticeLog.jsx'
 import Overview from './Overview.jsx'
 import Reserve from './Reserve.jsx'
 import RuleSettings from './RuleSettings.jsx'
-import SafetyBriefings from './SafetyBriefings.jsx'
 
 const EVERYONE = Object.values(ROLES)
 
@@ -21,7 +20,6 @@ export const SCREENS = [
   { id: 'overview', label: 'Item overview', feature: 'F3', reqs: 'R09', roles: [ROLES.ASSISTANT, ROLES.MANAGER], Component: Overview },
   { id: 'notices', label: 'Notice log', feature: 'F4', reqs: 'R11', roles: [ROLES.ASSISTANT, ROLES.MANAGER], Component: NoticeLog },
   { id: 'settings', label: 'Rule settings', feature: 'F4', reqs: 'R13', roles: [ROLES.MANAGER], Component: RuleSettings },
-  { id: 'safety', label: 'Safety briefings', feature: 'F5', reqs: 'R14 R15', roles: [ROLES.SAFETY, ROLES.MANAGER], Component: SafetyBriefings },
   { id: 'health', label: 'Health', feature: 'F2', reqs: 'R06', roles: EVERYONE, Component: Health },
 ]
 

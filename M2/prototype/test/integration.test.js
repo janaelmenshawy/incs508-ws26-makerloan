@@ -24,15 +24,7 @@ describe('end-to-end flows', () => {
     store.dispatch('checkIn', { actorId: IDS.samir, itemId: 'TB-001', condition: 'Good' })
     assert.equal(status(store, 'TB-001'), 'Available')
   })
-  it('briefing -> safety item reservation -> desk check-out', () => {
-    const store = createStore({ storage: memoryStorage() })
-    assert.equal(store.dispatch('reserve', { actorId: IDS.omar, itemId: 'PT-002', pickupDate: TODAY }).rule, 'BR-04')
-    assert.equal(store.dispatch('checkIn', { actorId: IDS.samir, itemId: 'CA-001', condition: 'Good' }).ok, true)
-    assert.equal(store.dispatch('reserve', { actorId: IDS.omar, itemId: 'PT-002', pickupDate: TODAY }).rule, 'BR-05')
-    store.dispatch('recordBriefing', { actorId: IDS.okafor, borrowerId: IDS.omar, category: 'Power tools', date: TODAY })
-    assert.equal(store.dispatch('reserve', { actorId: IDS.omar, itemId: 'PT-002', pickupDate: TODAY }).ok, true)
-    assert.equal(store.dispatch('checkOut', { actorId: IDS.samir, itemId: 'PT-002', borrowerId: IDS.omar }).ok, true)
-  })
+
   it('state and clock survive a reload from storage; reset restores the seed', () => {
     const storage = memoryStorage()
     const a = createStore({ storage })

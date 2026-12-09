@@ -1,4 +1,4 @@
-// F2 R04: reserve a take-home item for a pickup day. Refusals name the rule (BR-01..BR-05, R12, R15).
+// F2 R04: reserve a take-home item for a pickup day. Refusals name the rule (BR-01..BR-04, R12).
 import { useState } from 'react'
 import { searchItems } from '../domain/catalog.js'
 import { addDays } from '../domain/dates.js'
@@ -27,7 +27,7 @@ export default function Reserve({ user }) {
 
   return (
     <section>
-      <ScreenHeader title="Reserve" reqs="R04 R12 R15">
+      <ScreenHeader title="Reserve" reqs="R04 R12">
         Your loan period is {loanDays} days and you can hold {maxItems(s, user.role)} items at once (you hold {holdings(state, user.id)} now).
         Pick up any day up to {s['BR-03'].maxLeadDays} days ahead; we hold the item until {s['BR-03'].holdUntilTime} the day after.
       </ScreenHeader>
@@ -47,7 +47,7 @@ export default function Reserve({ user }) {
       </form>
       {itemId && (() => {
         const hit = candidates.find(c => c.item.id === itemId)
-        return hit ? <p className="muted">Current status: <StatusPill status={hit.status} />{hit.item.safetyRelevant && ' · needs a valid safety briefing (BR-05)'}</p> : null
+        return hit ? <p className="muted">Current status: <StatusPill status={hit.status} /></p> : null
       })()}
     </section>
   )

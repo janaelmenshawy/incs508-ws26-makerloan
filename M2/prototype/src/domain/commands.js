@@ -4,7 +4,6 @@ import { saveItem } from './catalog.js'
 import { checkIn, checkOut } from './loans.js'
 import { tick } from './overdue.js'
 import { cancelReservation, reserve } from './reservations.js'
-import { recordBriefing } from './safety.js'
 import { updateSettings } from './settings.js'
 
 const handlers = {
@@ -13,7 +12,6 @@ const handlers = {
   cancelReservation,
   checkOut,
   checkIn,
-  recordBriefing,
   updateSettings,
 }
 

@@ -6,17 +6,13 @@ import { withGeneratedItems } from '../domain/seed.js'
 import { store, useStore } from '../state/useStore.js'
 import { Field, Outcome, Req, ScreenHeader, StatusPill } from '../ui/components.jsx'
 
-const BLANK = { id: '', name: '', category: '', loanType: LOAN_TYPES.TAKE_HOME, safetyRelevant: false, condition: CONDITIONS.GOOD, assetNumber: '' }
-
+const BLANK = { id: '', name: '', category: '', loanType: LOAN_TYPES.TAKE_HOME, condition: CONDITIONS.GOOD, assetNumber: '' }
 function ItemForm({ user, initial, isNew, onDone }) {
   const { state } = useStore()
   const [form, setForm] = useState(initial)
   const [outcome, setOutcome] = useState(null)
   const set = (key, value) => setForm(f => ({ ...f, [key]: value }))
-  function onCategory(value) {
-    // BR-05: categories the safety officer lists are pre-flagged as safety-relevant.
-    setForm(f => ({ ...f, category: value, safetyRelevant: f.safetyRelevant || state.settings['BR-05'].categories.includes(value) }))
-  }
+  
   function submit(e) {
     e.preventDefault()
     const out = store.dispatch('saveItem', { actorId: user.id, item: form, isNew })
@@ -29,8 +25,7 @@ function ItemForm({ user, initial, isNew, onDone }) {
       <Field label="Item ID"><input value={form.id} onChange={e => set('id', e.target.value)} disabled={!isNew} required /></Field>
       <Field label="Name"><input value={form.name} onChange={e => set('name', e.target.value)} required /></Field>
       <Field label="Category">
-        <input list="category-list" value={form.category} onChange={e => onCategory(e.target.value)} required />
-        <datalist id="category-list">{categories(state).map(c => <option key={c} value={c} />)}</datalist>
+        <input list="category-list" value={form.category} onChange={e => set('category', e.target.value)} required />        <datalist id="category-list">{categories(state).map(c => <option key={c} value={c} />)}</datalist>
       </Field>
       <Field label="Loan type">
         <select value={form.loanType} onChange={e => set('loanType', e.target.value)}>
@@ -46,7 +41,6 @@ function ItemForm({ user, initial, isNew, onDone }) {
       <Field label="Finance asset number" hint="Typed by hand. No live link to the finance register (SRS 3.3).">
         <input value={form.assetNumber} onChange={e => set('assetNumber', e.target.value)} required />
       </Field>
-      <label className="check"><input type="checkbox" checked={form.safetyRelevant} onChange={e => set('safetyRelevant', e.target.checked)} /> Safety-relevant (needs a briefing, BR-05)</label>
       <div className="actions">
         <button type="submit" className="primary">Save</button>
         <button type="button" onClick={() => onDone(null)}>Cancel</button>
@@ -109,7 +103,7 @@ export default function Catalog({ user }) {
             {results.map(({ item, status, nextFree }) => (
               <tr key={item.id}>
                 <td className="mono">{item.id}</td>
-                <td>{item.name}{item.safetyRelevant && <span className="tag" title="Needs a valid safety briefing (BR-05)">safety</span>}</td>
+                <td>{item.name}</td>
                 <td>{item.category}</td>
                 <td>{item.loanType === LOAN_TYPES.TAKE_HOME ? 'Take-home' : 'Makerspace-only'}</td>
                 <td><StatusPill status={status} /></td>

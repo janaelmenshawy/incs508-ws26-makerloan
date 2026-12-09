@@ -1,10 +1,10 @@
-# MakerLoan prototype (Milestone 1)
+# MakerLoan prototype (Milestone 2)
 
-A browser prototype of MakerLoan 1.0 that implements every requirement in [`M1/SRS.md`](../SRS.md): 5 features (F1–F5), 15 requirements (R01–R15) and business rules BR-01 to BR-05. Each screen and control carries a small badge such as `R04`, which names the requirement it demonstrates.
+A browser prototype of MakerLoan. This prototype retains the implemented F1–F4 functionality. Safety clearance (F5) has been removed in line with the Milestone 2 changes. Each screen and control carries a small badge such as `R04`, which names the requirement it demonstrates.
 
 ## Run it
 
-You need Node.js 20 or newer. From `M1/prototype`:
+You need Node.js 20 or newer. From `M2/prototype`:
 
 ```sh
 npm ci
@@ -15,7 +15,7 @@ Other scripts:
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | Runs the 60 automated checks (unit, integration, concurrency, edge cases) with Node's built-in test runner |
+| `npm test` | Runs the 53 automated checks (unit, integration, concurrency, edge cases) with Node's built-in test runner |
 | `npm run lint` | ESLint |
 | `npm run build` | Production build in `dist/` (any static web server can host it) |
 | `npm run verify` | Runs test, lint and build together |
@@ -26,15 +26,15 @@ The app keeps its data in the browser (localStorage), so a refresh keeps your ch
 
 | University ID | Name | Role | Set up to show |
 | --- | --- | --- | --- |
-| s1001 | Leila Hassan | Student | Valid Power tools briefing; holds reservation RES-1 (VR-001, pickup today) |
+| s1001 | Leila Hassan | Student  holds reservation RES-1 (VR-001, pickup today) |
 | s1002 | Omar Nabil | Student | Camera CA-001 is overdue, so they are blocked by BR-04 |
-| s1003 | Mariam Adel | Student | Power tools briefing expired (Oct 2025) |
+| s1003 | Mariam Adel | Student |
 | s1004 | Karim Fathy | Student | Holds 3 items (2 loans + 1 reservation), the BR-02 student maximum |
-| st2001 | Nadia Salem | Staff | 14-day loans, no briefing |
+| st2001 | Nadia Salem | Staff | 14-day loans |
 | l3001 | Prof. Lea Hoffmann | Lecturer | 28-day course loans |
 | a4001 | Samir Aziz | Desk assistant | Check-out, check-in, overview, notices |
 | m5001 | Jonas Richter | Manager | Everything above, plus catalog editing, CSV export and rule settings |
-| o6001 | Grace Okafor | Safety officer | Records briefings |
+
 
 ## Demo script and traceability (R01–R15)
 
@@ -58,7 +58,7 @@ Each row follows the SRS "Test:" line for that requirement. "Test file" names th
 | R14 | FR | F5 | Safety briefings (safety officer) | Record s1002 / Power tools / today: Cleared until +12 months. A date over 12 months old shows Expired. | `domain/safety.js` | `f5-safety.test.js` |
 | R15 | FR | F5 | Reserve, Desk check-out | Nadia reserves PT-001, or the desk checks out PT-002 to Mariam: "Not allowed: no valid safety briefing for Power tools (BR-05)." After R14 records a briefing, both work. | `eligibility.js` + `safety.js` | `f5-safety.test.js` |
 
-Business-rule values exist in exactly one place: `src/domain/rules.js` (defaults) and the manager's Rule settings (live values).
+Business-rule values exist in one place: `src/domain/rules.js` (defaults) and the manager's Rule settings (live values).
 
 ## What is simulated
 
