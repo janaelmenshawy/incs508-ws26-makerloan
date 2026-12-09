@@ -270,11 +270,11 @@ Priority: High (BG4). Some equipment, like power tools, can only be used after a
 
 #### 4.5.3 Functional requirements
 
-**R14 (FR).** The system shall let the safety officer record a safety briefing for a borrower, with the equipment category and the briefing date, and shall treat it as valid for the period in BR-05.
+[deleted] **R14 (FR).** The system shall let the safety officer record a safety briefing for a borrower, with the equipment category and the briefing date, and shall treat it as valid for the period in BR-05.
 *Test:* record a briefing dated today. The borrower shows as cleared for that category. Record one dated before the BR-05 period: it shows as expired.
 *From the case:* briefings are hard to check at the desk, and Okafor owns them (BG4). *Prototype:* Safety briefings.
 
-**R15 (FR).** The system shall refuse a reservation or check-out of an item flagged safety-relevant (R01) when the borrower has no valid briefing for its category, and shall show the reason to the borrower or desk assistant.
+[deleted] **R15 (FR).** The system shall refuse a reservation or check-out of an item flagged safety-relevant (R01) when the borrower has no valid briefing for its category, and shall show the reason to the borrower or desk assistant.
 *Test:* for a borrower who isn't cleared, reservation and check-out are both refused with the BR-05 message. After R14 records a briefing, both work.
 *From the case:* BG4. *Prototype:* refusal message on Reserve and Desk check-out.
 
