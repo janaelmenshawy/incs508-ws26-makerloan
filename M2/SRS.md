@@ -278,6 +278,55 @@ Priority: High (BG4). Some equipment, like power tools, can only be used after a
 *Test:* for a borrower who isn't cleared, reservation and check-out are both refused with the BR-05 message. After R14 records a briefing, both work.
 *From the case:* BG4. *Prototype:* refusal message on Reserve and Desk check-out.
 
+### 4.6 F6 Semester reports
+
+#### 4.6.1 Description and priority
+
+Priority: Medium (BG1, BG3). The case puts reports for the manager in scope. It asks what Richter would want to see at the end of a semester. It also asks which equipment is in highest demand, and when. Right now he'd have to count paper slips. F6 gives him four reports for any period he picks. The usage and demand reports tell him what to keep or buy more of. The overdue report shows whether F4 brings items back. The lost-and-damaged report gives Becker the asset numbers he needs for the finance register. The reports never name a borrower, so the manager can pass them on to finance and the user board.
+
+#### 4.6.2 Stimulus/response sequences
+
+1. The manager opens Reports and picks a start and end date, for example the first and last day of the winter semester. MakerLoan shows the usage, demand, overdue and lost-and-damaged reports for that period.
+2. The manager clicks "Export CSV" on a report or on the item overview. MakerLoan downloads a file with the same rows as the screen.
+3. A desk assistant or borrower tries to open Reports. MakerLoan says no.
+
+#### 4.6.3 Functional requirements
+
+[new] R16 (FR, F6): The system shall give the manager a Reports screen to pick a report period, with a start date and an end date. Every F6 report shall count only check-outs, reservations, due dates and status changes that fall inside that period. Only the manager shall be able to open the Reports screen.
+*Test:* pick a period that leaves out a known loan. That loan isn't counted in any report. Widen the period and it is. Signed in as a desk assistant, and then as a borrower, Reports can't be opened.
+*From the case:* reports for the manager are in scope, and the case asks about the end of a semester. *Prototype:* Reports, period picker.
+*Change (v2.0):* new, part of F6.
+
+[new] R17 (FR, F6): The system shall show a usage report. For each category, it shall give the number of check-outs in each calendar week of the report period, and in the whole period.
+*Test:* seed 3 camera check-outs in week 2 and 1 in week 5, then pick a period that covers both. Cameras shows 3 in week 2, 1 in week 5 and 4 in total. A period that ends before week 5 shows 3 in total.
+*From the case:* the case asks which equipment is in highest demand, and when (BG1). *Prototype:* Reports, Usage.
+*Change (v2.0):* new, part of F6.
+
+[new] R18 (FR, F6): The system shall show a demand report. It shall rank items by how many times each was reserved or checked out in the report period, highest first, and show each item's category. A check-out that collects a reservation shall count once.
+*Test:* item A is reserved and then collected (1), and item B is checked out twice without a reservation (2). B ranks above A, and A's count is 1, not 2.
+*From the case:* the case asks which equipment is in highest demand, and what Richter wants to see at the end of a semester. *Prototype:* Reports, Demand.
+*Change (v2.0):* new, part of F6.
+
+[new] R19 (FR, F6): The system shall show an overdue report. For each category, it shall give the number of loans due in the report period. It shall also give how many of those came back after their due date, and how many are still out.
+*Test:* seed 4 laptop loans due in the period. One comes back on time, two come back late, and one is still out. Laptops shows 4 due, 2 late and 1 not returned.
+*From the case:* BG3 is to reduce overdue and lost equipment, and this report shows whether F4 is working. *Prototype:* Reports, Overdue.
+*Change (v2.0):* new, part of F6.
+
+[new] R20 (FR, F6): The system shall show a lost-and-damaged report. It shall list every item that became Lost (R11) or Out of service (R08) in the report period. Each row shall show the item ID, name, category, finance asset number (3.3), new status, the date it changed and any check-in note.
+*Test:* in the period, mark one item Lost through the BR-04 schedule and check another in as Damaged with a note. Both are listed with their asset numbers, and the Damaged one shows the note. An item that went Out of service before the period isn't listed.
+*From the case:* Becker keeps the asset register. The case asks how MakerLoan relates to it, and what happens when items come back damaged (BG1, BG3). *Prototype:* Reports, Lost and damaged.
+*Change (v2.0):* new, part of F6.
+
+[new] R21 (FR, F6): The system shall let the manager export the item overview (R09), with its current filters, as a CSV file. It shall do the same for each of the R17 to R20 reports. Each file shall have the same rows and columns as the screen.
+*Test:* filter the item overview on overdue and export it, then export each report. Each file opens in a spreadsheet and has exactly the rows shown on screen. A desk assistant sees no export button.
+*From the case:* reports for the manager are in scope, and finance works in its own register. *Prototype:* "Export CSV" on Item overview and on each report.
+*Change (v2.0):* new part split out of R09, now covering the reports too.
+
+[new] R22 (NFR, F6): The R17 to R20 reports and their CSV files shall not contain any borrower's name or university ID.
+*Test:* create loans for three named borrowers so that each report has data. Search every report screen and CSV file for their names and university IDs. None is found.
+*From the case:* the reports go to the manager, finance and the user board. Rossi speaks for the borrowers whose data this is. A report about equipment doesn't need names, and the item overview (R09) already shows who has what. *Prototype:* Reports and their CSV files.
+*Change (v2.0):* new, part of F6.
+
 ## 5. Other nonfunctional requirements
 
 ### 5.1 Performance requirements
