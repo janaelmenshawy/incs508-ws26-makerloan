@@ -33,5 +33,5 @@ export function memoryStorage() {
 
 export const IDS = {
   leila: 's1001', omar: 's1002', mariam: 's1003', karim: 's1004',
-  nadia: 'st2001', lea: 'l3001', samir: 'a4001', richter: 'm5001', okafor: 'o6001',
+  nadia: 'st2001', lea: 'l3001', samir: 'a4001', richter: 'm5001',
 }

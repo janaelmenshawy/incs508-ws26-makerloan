@@ -18,7 +18,7 @@ export const store = createStore({ storage: safeStorage('localStorage') })
 
 // Another tab saved: adopt its newer state (the store re-validates every write anyway).
 globalThis.addEventListener?.('storage', event => {
-  if (event.key === null || event.key === 'makerloan.m1.v2') store.onExternalChange()
+  if (event.key === null || event.key === 'makerloan.m2.v1') store.onExternalChange()
 })
 
 export function useStore() {

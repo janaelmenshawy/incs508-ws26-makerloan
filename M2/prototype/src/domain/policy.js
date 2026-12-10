@@ -3,10 +3,10 @@ import { addDays, atTime } from './dates.js'
 import { LOAN_TYPES, ROLES } from './rules.js'
 
 // BR-01: due date for a loan starting on `startDate`.
-export function dueDate(settings, { role, loanType, forCourse }, startDate) {
+export function dueDate(settings, { role, loanType }, startDate) {
   const r = settings['BR-01']
   if (loanType === LOAN_TYPES.MAKERSPACE_ONLY) return startDate
-  if (role === ROLES.LECTURER && forCourse) return addDays(startDate, Number(r.lecturerCourseDays))
+  if (role === ROLES.LECTURER) return addDays(startDate, Number(r.lecturerDays))
   if (role === ROLES.STUDENT) return addDays(startDate, Number(r.studentDays))
   return addDays(startDate, Number(r.staffDays))
 }

@@ -50,7 +50,7 @@ export function nextFreeDate(state, item, status) {
   if (status === STATUSES.RESERVED) {
     const [held] = activeReservationsFor(state, item.id)
     const borrower = userById(state, held.borrowerId)
-    return dueDate(state.settings, { role: borrower?.role, loanType: item.loanType, forCourse: held.forCourse }, held.pickupDate)
+    return dueDate(state.settings, { role: borrower?.role, loanType: item.loanType }, held.pickupDate)
   }
   return null
 }

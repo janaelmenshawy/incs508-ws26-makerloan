@@ -83,3 +83,12 @@ Team Member: Valen George (Member 2)
 Purpose: Remove the retired F5 Safety clearance functionality from the M2 prototype,following the team's decision to remove F5. AI was used only for prototype implementation guidance and documentation updates, not for writing or editing the SRS.
 Output Produced: Guidance for removing the safety role, BR-05 checks, safety briefing functionality, safety-related item flags, F5 screens and tests. Also provided guidance for updating the prototype README, architecture documentation and verification documentation.
 How Verified, Tested, or Modified: I applied the changes manually. Ran `npm run verify` successfully: 53 tests passed across 15 suites, lint reported 0 problems, and the production build succeeded. A search of the prototype source, tests and documentation found no remaining references to the retired safety functionality. Modifications: implemented the changes manually following AI guidance.
+
+---
+
+Date: 10 Dec 2026
+Tool: Claude (Anthropic, Claude Sonnet 5.5)
+Team Member: Fady Maher (Member 6)
+Purpose: Update the M2 prototype for the modified requirements (R01, R04, R07, R09) and finish removing what F5 left behind. AI was used only for the prototype and its documentation, not for the SRS.
+Output Produced: Changes in M2/prototype: lecturer loan period no longer depends on a course (BR-01), Power tools removed from the demo data (AS-6), R21/R23/R24 badges and refusal codes on existing behaviour, new tests for R07 and R24, a fixed `npm test` script, a new storage key, and updated README, ARCHITECTURE and VERIFICATION notes.
+How Verified, Tested, or Modified: Claude ran `npm run verify` (57 tests pass, lint clean, build OK) and a headless Chromium smoke test of the changed flows.

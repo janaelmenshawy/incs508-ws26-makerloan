@@ -1,4 +1,4 @@
-// F3 R09: every item with status, holder and due date; filters; manager CSV export.
+// F3 R09: every item with status, holder and due date; filters. R21: manager CSV export.
 import { useState } from 'react'
 import { categories } from '../domain/catalog.js'
 import { overviewRows, toCsv } from '../domain/overview.js'
@@ -38,7 +38,7 @@ export default function Overview({ user }) {
           </select>
         </Field>
         <label className="check"><input type="checkbox" checked={filters.overdue} onChange={e => set('overdue', e.target.checked)} /> Overdue only</label>
-        {user.role === ROLES.MANAGER && <button type="button" className="primary" onClick={exportCsv}>Export CSV <Req ids="R09" /></button>}
+        {user.role === ROLES.MANAGER && <button type="button" className="primary" onClick={exportCsv}>Export CSV <Req ids="R21" /></button>}
       </div>
       <p className="muted small">{rows.length} item(s)</p>
       <div className="table-wrap"><table>

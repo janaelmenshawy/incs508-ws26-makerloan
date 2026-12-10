@@ -1,14 +1,14 @@
-// F2 Online reservations: R04 (reserve with overlap and BR-01/02/03 checks, release after the BR-03 hold).
+// F2 Online reservations: R04 (reserve with overlap and BR-01/02/03 checks) and R23 (release after the BR-03 hold).
 import { addDays, isDateString } from './dates.js'
 import { checkEligibility } from './eligibility.js'
 import { dueDate, holdUntil } from './policy.js'
-import { BORROWER_ROLES, CONDITIONS, LOAN_TYPES, ROLES, refusal } from './rules.js'
+import { BORROWER_ROLES, CONDITIONS, LOAN_TYPES, refusal } from './rules.js'
 import { activeReservationsFor, itemById, openLoanFor, userById } from './status.js'
 
 // The days a reservation will occupy once collected: [pickup date, due date by BR-01].
 export function reservationWindow(state, reservation, item) {
   const borrower = userById(state, reservation.borrowerId)
-  const end = dueDate(state.settings, { role: borrower?.role, loanType: item.loanType, forCourse: reservation.forCourse }, reservation.pickupDate)
+  const end = dueDate(state.settings, { role: borrower?.role, loanType: item.loanType }, reservation.pickupDate)
   return [reservation.pickupDate, end]
 }
 
@@ -25,7 +25,7 @@ export function findConflict(state, item, window, today, { ignoreReservationId }
   return null
 }
 
-export function reserve(state, { actorId, itemId, pickupDate, forCourse = false }, clock) {
+export function reserve(state, { actorId, itemId, pickupDate }, clock) {
   const borrower = userById(state, actorId)
   if (!borrower || !BORROWER_ROLES.includes(borrower.role)) return refusal('R04', 'only borrowers can reserve items')
   const item = itemById(state, itemId)
@@ -44,7 +44,6 @@ export function reserve(state, { actorId, itemId, pickupDate, forCourse = false 
     itemId: item.id,
     borrowerId: borrower.id,
     pickupDate,
-    forCourse: borrower.role === ROLES.LECTURER && Boolean(forCourse),
     createdAt: clock.now,
     holdUntil: holdUntil(state.settings, pickupDate),
     status: 'Active',
@@ -64,7 +63,7 @@ export function cancelReservation(state, { actorId, reservationId }) {
   return { ok: true, state: { ...state, reservations } }
 }
 
-// BR-03: release every uncollected reservation once its hold time is reached.
+// R23 / BR-03: release every uncollected reservation once its hold time is reached.
 export function expireReservations(state, clock) {
   let changed = false
   const reservations = state.reservations.map(r => {

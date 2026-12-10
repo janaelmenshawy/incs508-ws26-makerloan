@@ -39,7 +39,7 @@ describe('end-to-end flows', () => {
   })
   it('a corrupted saved snapshot falls back to the seed', () => {
     const storage = memoryStorage()
-    storage.setItem('makerloan.m1.v2', '{not json')
+    storage.setItem('makerloan.m2.v1', '{not json')
     assert.equal(createStore({ storage }).getSnapshot().clock.date, TODAY)
   })
   it('works with no storage and when storage throws', () => {
@@ -60,7 +60,7 @@ describe('concurrency', () => {
     assert.equal(r1.ok, true)
     assert.equal(r2.ok, false)
     assert.equal(r2.rule, 'R04')
-    const saved = JSON.parse(storage.getItem('makerloan.m1.v2')).state
+    const saved = JSON.parse(storage.getItem('makerloan.m2.v1')).state
     assert.equal(saved.reservations.filter(r => r.itemId === 'EK-001' && r.status === 'Active').length, 1)
   })
   it('desk check-out in one tab and reservation in another cannot double-book', () => {

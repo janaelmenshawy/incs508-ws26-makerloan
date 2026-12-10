@@ -23,7 +23,7 @@ describe('R04 reservations', () => {
     assert.equal(run(s, 'reserve', { actorId: IDS.leila, itemId: 'EK-001', pickupDate: plus(14) }).ok, false)
     assert.equal(run(s, 'reserve', { actorId: IDS.leila, itemId: 'EK-002', pickupDate: plus(5) }).ok, true)
   })
-  it('refuses dates that overlap an open loan, allows after its due date', () => {
+  it('(d) refuses dates that overlap an open loan, allows after its due date (SRS R04 test d)', () => {
     const s = seeded()
     assert.equal(run(s, 'reserve', { actorId: IDS.leila, itemId: 'CA-002', pickupDate: plus(11) }).ok, false)
     assert.equal(run(s, 'reserve', { actorId: IDS.leila, itemId: 'CA-002', pickupDate: plus(12) }).ok, true)
@@ -33,7 +33,7 @@ describe('R04 reservations', () => {
     assert.equal(out.rule, 'BR-02')
     assert.match(out.message, /BR-02/)
   })
-  it('(d) an uncollected reservation is released at the BR-03 hold time (SRS R04 test d)', () => {
+  it('R23: an uncollected reservation is released at the BR-03 hold time (SRS R23 test)', () => {
     const s = seeded() // RES-1: VR-001 for Leila, pickup today, hold until tomorrow 12:00
     const before = tick(s, clockAt(plus(1), '11:59'))
     assert.equal(before.reservations.find(r => r.id === 'RES-1').status, 'Active')
@@ -62,8 +62,8 @@ describe('R04 reservations', () => {
     const after = must(s, 'cancelReservation', { actorId: IDS.leila, reservationId: 'RES-1' })
     assert.equal(after.reservations.find(r => r.id === 'RES-1').status, 'Cancelled')
   })
-  it('lecturer course reservations use the BR-01 course period for overlap', () => {
-    const s = must(seeded(), 'reserve', { actorId: IDS.lea, itemId: 'EK-001', pickupDate: plus(1), forCourse: true })
+  it('lecturer reservations use the BR-01 lecturer period for overlap', () => {
+    const s = must(seeded(), 'reserve', { actorId: IDS.lea, itemId: 'EK-001', pickupDate: plus(1) })
     assert.equal(run(s, 'reserve', { actorId: IDS.nadia, itemId: 'EK-001', pickupDate: plus(14) }).ok, false) // inside 28 days
   })
 })
