@@ -24,7 +24,6 @@ export function saveItem(state, { actorId, item: input, isNew }) {
     name: input.name.trim(),
     category: input.category.trim(),
     loanType: input.loanType,
-    safetyRelevant: Boolean(input.safetyRelevant),
     condition: input.condition,
     assetNumber: input.assetNumber.trim(),
   }

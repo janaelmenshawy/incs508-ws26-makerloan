@@ -39,10 +39,6 @@ export default function RuleSettings({ user }) {
               ))}
             </fieldset>
           ))}
-          <fieldset disabled>
-            <legend>BR-05 Safety clearance (set by the safety officer)</legend>
-            <p>Valid for {state.settings['BR-05'].validityMonths} months. Categories: {state.settings['BR-05'].categories.join(', ')}.</p>
-          </fieldset>
         </div>
         <div className="actions"><button type="submit" className="primary">Save settings</button></div>
         <Outcome outcome={outcome} />

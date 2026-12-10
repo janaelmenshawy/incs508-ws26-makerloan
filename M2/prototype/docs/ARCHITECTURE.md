@@ -5,9 +5,9 @@
 ```
 src/
   domain/        pure JavaScript, no React: all business logic
-    rules.js         BR-01..BR-05 default values, roles, statuses, refusal format
+    rules.js         BR-01..BR-04 default values, roles, statuses, refusal format
     policy.js        rule evaluations: due date, limit, hold time, overdue, BR-04 schedule
-    eligibility.js   one guard chain for reserve and check-out (BR-04 -> BR-05 -> BR-02)
+    eligibility.js   one guard chain for reserve and check-out (BR-04 -> BR-02)
     status.js        derived item status (SRS Appendix B) + cached lookup indexes
     catalog.js       F1  R01 saveItem, R02/R03 searchItems
     reservations.js  F2  R04 reserve, cancel, BR-03 expiry
@@ -15,7 +15,6 @@ src/
     overview.js      F3  R09 rows, filters, CSV
     overdue.js       F4  R11 notice engine, tick()
     settings.js      F4  R13 updateSettings
-    safety.js        F5  R14 recordBriefing, validity (used by R15)
     commands.js      the single command dispatcher
     seed.js          demo data and the 2,000-item generator
   state/
@@ -32,7 +31,7 @@ test/                node:test suites per feature, plus integration/concurrency
 
 **AD-2: Business rules live in one place (PDRE DRY/D, SRS 1.2).** Numbers exist only in `rules.js` (defaults) and `state.settings` (the manager's live values, R13). Requirements and screens read them; none repeat them. Changing a value is one edit, with no shotgun surgery.
 
-**AD-3: One shared eligibility chain.** Reservation (R04) and check-out (R07) both call `checkEligibility`, which applies R12/BR-04, then R15/BR-05, then BR-02. Each rule is therefore enforced identically on both paths (no duplicate business), and every refusal names its rule in the SRS 3.1 format: `Not allowed: <reason> (<rule>).`
+**AD-3: One shared eligibility chain.** Reservation (R04) and check-out (R07) both call `checkEligibility`, which applies R12/BR-04, then BR-02. Each rule is therefore enforced identically on both paths (no duplicate business), and every refusal names its rule in the SRS 3.1 format: `Not allowed: <reason> (<rule>).`
 
 **AD-4: Status is derived, never stored.** Available, Reserved, On loan, Out of service and Lost are computed from the item's condition and lost flag plus its open loan and active reservations (Appendix B). Status can never drift out of sync with the records. Lookups use WeakMap-cached indexes that are rebuilt only when the underlying arrays change (immutable updates).
 

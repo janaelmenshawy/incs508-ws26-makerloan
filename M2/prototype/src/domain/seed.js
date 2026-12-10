@@ -1,4 +1,4 @@
-// Demo data. Every rule path in R01-R15 has at least one ready-made example (see prototype README).
+// Demo data for the MakerLoan prototype (see prototype README).
 import { atTime, addDays } from './dates.js'
 import { dueDate, holdUntil } from './policy.js'
 import { CONDITIONS, DEFAULT_SETTINGS, LOAN_TYPES, ROLES } from './rules.js'
@@ -6,15 +6,15 @@ import { CONDITIONS, DEFAULT_SETTINGS, LOAN_TYPES, ROLES } from './rules.js'
 export const DEMO_START = { date: '2026-11-30', time: '10:00' }
 
 const USERS = [
-  { id: 's1001', name: 'Leila Hassan', role: ROLES.STUDENT, note: 'Valid Power tools briefing' },
+  { id: 's1001', name: 'Leila Hassan', role: ROLES.STUDENT, note: 'Student borrower' },
   { id: 's1002', name: 'Omar Nabil', role: ROLES.STUDENT, note: 'Has an overdue camera (blocked by BR-04)' },
-  { id: 's1003', name: 'Mariam Adel', role: ROLES.STUDENT, note: 'Power tools briefing expired' },
+  { id: 's1003', name: 'Mariam Adel', role: ROLES.STUDENT, note: 'Student borrower' },
   { id: 's1004', name: 'Karim Fathy', role: ROLES.STUDENT, note: 'At the BR-02 student maximum' },
   { id: 'st2001', name: 'Nadia Salem', role: ROLES.STAFF, note: 'Staff borrower' },
   { id: 'l3001', name: 'Prof. Lea Hoffmann', role: ROLES.LECTURER, note: 'Lecturer, course loans' },
   { id: 'a4001', name: 'Samir Aziz', role: ROLES.ASSISTANT, note: 'Loan desk' },
   { id: 'm5001', name: 'Jonas Richter', role: ROLES.MANAGER, note: 'Makerspace manager' },
-  { id: 'o6001', name: 'Grace Okafor', role: ROLES.SAFETY, note: 'Occupational safety officer' },
+  
 ]
 
 const item = (id, name, category, extra = {}) => ({
@@ -22,7 +22,6 @@ const item = (id, name, category, extra = {}) => ({
   name,
   category,
   loanType: LOAN_TYPES.TAKE_HOME,
-  safetyRelevant: false,
   condition: CONDITIONS.GOOD,
   assetNumber: `FIN-${id.replace(/\D/g, '')}`,
   lost: false,
@@ -41,9 +40,9 @@ const ITEMS = [
   item('MI-003', 'Laser distance meter', 'Measuring instruments'),
   item('VR-001', 'Meta Quest 3 headset', 'VR headsets'),
   item('VR-002', 'Meta Quest 3 headset', 'VR headsets'),
-  item('PT-001', 'Bosch cordless drill', 'Power tools', { safetyRelevant: true }),
-  item('PT-002', 'Jigsaw', 'Power tools', { safetyRelevant: true }),
-  item('PT-003', 'Angle grinder', 'Power tools', { safetyRelevant: true, loanType: LOAN_TYPES.MAKERSPACE_ONLY }),
+  item('PT-001', 'Bosch cordless drill', 'Power tools'),
+  item('PT-002', 'Jigsaw', 'Power tools'),
+  item('PT-003', 'Angle grinder', 'Power tools', { loanType: LOAN_TYPES.MAKERSPACE_ONLY }),
   item('LP-001', 'ThinkPad laptop', 'Laptops'),
   item('LP-002', 'ThinkPad laptop', 'Laptops'),
   item('LP-003', 'MacBook Air', 'Laptops', { condition: CONDITIONS.DAMAGED }),
@@ -98,10 +97,6 @@ export function createSeedState() {
     settings: structuredClone(DEFAULT_SETTINGS),
     users: structuredClone(USERS),
     items: structuredClone(ITEMS),
-    briefings: [
-      { id: 'BRF-1', userId: 's1001', category: 'Power tools', date: '2026-06-01', recordedBy: 'o6001' },
-      { id: 'BRF-2', userId: 's1003', category: 'Power tools', date: '2025-10-15', recordedBy: 'o6001' },
-    ],
     reservations: [
       reservation('RES-1', 'VR-001', 's1001', d),
       reservation('RES-2', 'VR-002', 's1004', addDays(d, 2)),

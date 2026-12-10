@@ -74,3 +74,12 @@ Team Member: Ahmed Atef
 Purpose: Align the prototype with the final SRS. The earlier prototype followed an older draft that had different R01–R15 numbering, BR01–BR08 and F4/F5 swapped. AI was used to rebuild the prototype, write tests and documentation, and tidy the repository. The SRS text was written by the team; the AI only copied the final version into `M1/SRS.md`.
 Output Produced: A new `M1/prototype/src/domain/` (pure business logic per feature, with BR-01–BR-05 in one place), `src/state/` (versioned store that is safe across tabs), `src/screens/` (the 10 SRS 3.1 screens plus Health, each with R-badges), 60 automated tests in `M1/prototype/test/`, `M1/prototype/README.md` (setup, demo accounts, R01–R15 traceability table) and `docs/ARCHITECTURE.md`/`docs/VERIFICATION.md`. The old draft-based feature folders were removed. PRs #16 and #17 were closed as superseded by the final SRS, and merged branches were deleted.
 How Verified, Tested, or Modified: `npm test` (60/60 pass, including every SRS "Test:" line, edge cases, and concurrency between two simulated tabs), `npm run lint` (clean), and `npm run build` (OK). I checked the app by hand in the browser: the R12 and R15 refusals, check-out/check-in, overdue filter, notice log, rule settings and the R03 benchmark (p95 0.5 ms). Two lint errors from the AI's first version (an impure call during render, and a non-component export) were fixed. Results are recorded in `M1/prototype/docs/VERIFICATION.md`.
+
+---
+
+Date: 9 Dec 2026
+Tool: ChatGPT (OpenAI)
+Team Member: Valen George (Member 2)
+Purpose: Remove the retired F5 Safety clearance functionality from the M2 prototype,following the team's decision to remove F5. AI was used only for prototype implementation guidance and documentation updates, not for writing or editing the SRS.
+Output Produced: Guidance for removing the safety role, BR-05 checks, safety briefing functionality, safety-related item flags, F5 screens and tests. Also provided guidance for updating the prototype README, architecture documentation and verification documentation.
+How Verified, Tested, or Modified: I applied the changes manually. Ran `npm run verify` successfully: 53 tests passed across 15 suites, lint reported 0 problems, and the production build succeeded. A search of the prototype source, tests and documentation found no remaining references to the retired safety functionality. Modifications: implemented the changes manually following AI guidance.
