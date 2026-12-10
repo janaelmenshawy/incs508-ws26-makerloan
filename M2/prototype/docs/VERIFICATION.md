@@ -1,14 +1,14 @@
 # Verification notes
 
-Run on 30 Nov 2026 with Node 26, Windows 11 and Chromium (the Claude desktop browser pane).
+Automated checks run on 10 Dec 2026 with Node 22 on Linux.
 
 ## Results
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Automated tests | `npm test` | 53 passed, 0 failed (15 suites, about 349 ms) |
+| Automated tests | `npm test` | 57 passed, 0 failed (17 suites) |
 | Lint | `npm run lint` | 0 problems |
-| Production build | `npm run build` | OK (80.38 kB gzipped JS) |
+| Production build | `npm run build` | OK (80.17 kB gzipped JS) |
 
 ## What the suites cover
 
@@ -17,21 +17,11 @@ Run on 30 Nov 2026 with Node 26, Windows 11 and Chromium (the Claude desktop bro
 -- **Integration** (`integration.test.js`): reserve → collect → reminder → overdue → Lost → BR-04 block → found again; persistence across reloads; corrupted storage; storage unavailable.
 - **Concurrency**: two tabs reserving the same item and day (exactly one wins, the other gets R04); desk check-out vs. a reservation in another tab; two tabs ticking the clock (no duplicate notices, version only increases); one borrower reserving from six tabs (the BR-02 limit still holds); 100 concurrent searches over 2,000 items (R03).
 
-## Browser smoke test (manual, against `npm run dev`)
+## Browser smoke test (headless Chromium against `npm run dev`, 10 Dec 2026)
 
-1. Signed in as Omar (s1002) → Reserve EK-001 → "Not allowed: you still have an overdue item (BR-04)." (R12)
-2. Signed in as Samir (a4001) → Desk check-out PT-001 to s1002 → BR-04 refusal; `pt-001` to ` s1001 ` → checked out, due 2026-12-07 (R07, BR-01)
-3. Desk check-in CA-001 as Damaged → "now Out of service" (R08)
-4. Item overview renders with filters (R09); notice log shows 4 seeded notices (R11)
-5. Signed in as Richter (m5001) → Rule settings: student days = 10 saved (R13); catalog and health pages render (R01–R03, R06)
-
-## Test output
-
-The final verification run completed successfully:
-
-- Tests: 53
-- Suites: 15
-- Passed: 53
-- Failed: 0
-- Cancelled: 0
-- Skipped: 0
+1. Desk check-out EK-001 to s1004: refused, BR-02 (R24)
+2. VR-001 to st2001 and VR-002 to s1001: refused, reserved by someone else (R24)
+3. VR-001 to s1001: checked out, RES-1 shows Collected (R07)
+4. EK-002 to l3001: due 28 days later (BR-01)
+5. Item overview with **Overdue only** shows just CA-001 (R09); the manager's **Export CSV** carries the R21 badge
+6. The catalog has no Power tools, and no console errors appeared

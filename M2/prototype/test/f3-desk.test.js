@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import { searchItems } from '../src/domain/catalog.js'
+import { holdings } from '../src/domain/eligibility.js'
 import { overviewRows, toCsv } from '../src/domain/overview.js'
+import { tick } from '../src/domain/overdue.js'
 import { IDS, TODAY, clockAt, must, plus, run, seeded } from './helpers.js'
 
 describe('R07 check-out', () => {
@@ -15,11 +17,10 @@ describe('R07 check-out', () => {
     assert.equal(out.result.checkedOutAt, `${TODAY}T10:00`)
     assert.equal(out.result.dueOn, plus(7))
   })
-  it('uses staff 14 days, lecturer 28 days for course use, staff period otherwise', () => {
+  it('uses staff 14 days, lecturer 28 days (BR-01)', () => {
     const s = seeded()
     assert.equal(run(s, 'checkOut', { actorId: IDS.samir, itemId: 'EK-001', borrowerId: IDS.nadia }).result.dueOn, plus(14))
-    assert.equal(run(s, 'checkOut', { actorId: IDS.samir, itemId: 'EK-001', borrowerId: IDS.lea, forCourse: true }).result.dueOn, plus(28))
-    assert.equal(run(s, 'checkOut', { actorId: IDS.samir, itemId: 'EK-001', borrowerId: IDS.lea }).result.dueOn, plus(14))
+    assert.equal(run(s, 'checkOut', { actorId: IDS.samir, itemId: 'EK-001', borrowerId: IDS.lea }).result.dueOn, plus(28))
   })
   it('makerspace-only items are due the same day by desk closing', () => {
     const out = run(seeded(), 'checkOut', { actorId: IDS.samir, itemId: 'MI-002', borrowerId: IDS.leila })
@@ -32,14 +33,15 @@ describe('R07 check-out', () => {
   it('collects the borrower\'s own reservation and blocks someone else\'s held item', () => {
     const s = seeded()
     const other = run(s, 'checkOut', { actorId: IDS.samir, itemId: 'VR-001', borrowerId: IDS.nadia })
-    assert.equal(other.rule, 'BR-03')
+    assert.equal(other.rule, 'R24')
+    assert.match(other.message, /reserv/)
     const own = run(s, 'checkOut', { actorId: IDS.samir, itemId: 'VR-001', borrowerId: IDS.leila })
     assert.equal(own.ok, true)
     assert.equal(own.state.reservations.find(r => r.id === 'RES-1').status, 'Collected')
   })
   it('refuses when the loan would run into a future reservation by someone else', () => {
     const out = run(seeded(), 'checkOut', { actorId: IDS.samir, itemId: 'VR-002', borrowerId: IDS.leila })
-    assert.equal(out.rule, 'R04')
+    assert.equal(out.rule, 'R24')
   })
   it('refuses unknown IDs, items on loan, Out of service items and non-desk users', () => {
     const s = seeded()
@@ -49,6 +51,28 @@ describe('R07 check-out', () => {
     assert.match(run(s, 'checkOut', { actorId: IDS.samir, itemId: 'CA-002', borrowerId: IDS.leila }).message, /already on loan/)
     assert.match(run(s, 'checkOut', { actorId: IDS.samir, itemId: 'LP-003', borrowerId: IDS.leila }).message, /out of service/)
     assert.equal(run(s, 'checkOut', { actorId: IDS.leila, itemId: 'EK-001', borrowerId: IDS.leila }).ok, false)
+  })
+})
+
+describe('R07 collected reservation', () => {
+  it('counts once against BR-02 and is not released later (SRS R07 and R23 tests)', () => {
+    const before = holdings(seeded(), IDS.leila) // RES-1 only
+    const s = must(seeded(), 'checkOut', { actorId: IDS.samir, itemId: 'VR-001', borrowerId: IDS.leila })
+    assert.equal(holdings(s, IDS.leila), before)
+    assert.equal(tick(s, clockAt(plus(2))).reservations.find(r => r.id === 'RES-1').status, 'Collected')
+  })
+})
+
+describe('R24 check-out refusals', () => {
+  it('(a) refuses a student at the BR-02 maximum, naming BR-02', () => {
+    const out = run(seeded(), 'checkOut', { actorId: IDS.samir, itemId: 'EK-001', borrowerId: IDS.karim })
+    assert.equal(out.rule, 'BR-02')
+  })
+  it('(c) refuses a loan that would reach a pickup date 3 days away', () => {
+    const s = must(seeded(), 'reserve', { actorId: IDS.leila, itemId: 'EK-001', pickupDate: plus(3) })
+    const out = run(s, 'checkOut', { actorId: IDS.samir, itemId: 'EK-001', borrowerId: IDS.mariam })
+    assert.equal(out.rule, 'R24')
+    assert.match(out.message, /reserved/)
   })
 })
 
@@ -70,7 +94,7 @@ describe('R08 check-in', () => {
   })
 })
 
-describe('R09 item overview and CSV', () => {
+describe('R09 item overview and R21 CSV', () => {
   it('overdue filter shows only loans past their due date; CSV has the same rows (SRS R09 test)', () => {
     const rows = overviewRows(seeded(), TODAY, { overdue: true })
     assert.deepEqual(rows.map(r => r.id), ['CA-001'])

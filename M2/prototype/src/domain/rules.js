@@ -31,7 +31,7 @@ export const STATUSES = Object.freeze({
 })
 
 export const DEFAULT_SETTINGS = Object.freeze({
-  'BR-01': { studentDays: 7, staffDays: 14, lecturerCourseDays: 28, deskClosingTime: '18:00' },
+  'BR-01': { studentDays: 7, staffDays: 14, lecturerDays: 28, deskClosingTime: '18:00' },
   'BR-02': { student: 3, staff: 5, lecturer: 15 },
   'BR-03': { maxLeadDays: 14, holdDaysAfterPickup: 1, holdUntilTime: '12:00' },
   'BR-04': { reminderDaysBefore: 1, overdueAfterDays: 1, repeatEveryDays: 3, lostAfterDays: 21 },
@@ -39,7 +39,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
 
 // Fields the manager may change on the Rule settings screen (R13): BR-01 to BR-04 only.
 export const EDITABLE_RULES = Object.freeze({
-  'BR-01': [['studentDays', 'Student loan days'], ['staffDays', 'Staff loan days'], ['lecturerCourseDays', 'Lecturer course loan days'], ['deskClosingTime', 'Desk closing time (makerspace-only items)']],
+  'BR-01': [['studentDays', 'Student loan days'], ['staffDays', 'Staff loan days'], ['lecturerDays', 'Lecturer loan days'], ['deskClosingTime', 'Desk closing time (makerspace-only items)']],
   'BR-02': [['student', 'Student max items'], ['staff', 'Staff max items'], ['lecturer', 'Lecturer max items']],
   'BR-03': [['maxLeadDays', 'Max days ahead for pickup'], ['holdDaysAfterPickup', 'Hold days after pickup date'], ['holdUntilTime', 'Hold until (time)']],
   'BR-04': [['reminderDaysBefore', 'Reminder days before due'], ['overdueAfterDays', 'Overdue notice days after due'], ['repeatEveryDays', 'Repeat overdue notice every N days'], ['lostAfterDays', 'Mark Lost days after due']],

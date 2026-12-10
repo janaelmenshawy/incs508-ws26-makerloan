@@ -20,9 +20,9 @@ export default function MyReservations({ user }) {
 
   return (
     <section>
-      <ScreenHeader title="My reservations and loans" reqs="R04 R11" />
+      <ScreenHeader title="My reservations and loans" reqs="R04 R11 R23" />
       <Outcome outcome={outcome} />
-      <h3>Reservations <Req ids="R04" /></h3>
+      <h3>Reservations <Req ids="R04 R23" /></h3>
       {reservations.length === 0 ? <p className="muted">No reservations.</p> : (
         <div className="table-wrap"><table>
           <thead><tr><th>ID</th><th>Item</th><th>Pickup</th><th>Held until</th><th>Status</th><th /></tr></thead>

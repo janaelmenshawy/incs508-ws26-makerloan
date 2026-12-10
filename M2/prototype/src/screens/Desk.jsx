@@ -8,12 +8,11 @@ export function DeskCheckout({ user }) {
   useStore()
   const [itemId, setItemId] = useState('')
   const [borrowerId, setBorrowerId] = useState('')
-  const [forCourse, setForCourse] = useState(false)
   const [outcome, setOutcome] = useState(null)
 
   function submit(e) {
     e.preventDefault()
-    const out = store.dispatch('checkOut', { actorId: user.id, itemId, borrowerId, forCourse })
+    const out = store.dispatch('checkOut', { actorId: user.id, itemId, borrowerId })
     if (out.ok) {
       const l = out.result
       setOutcome({ ok: true, text: `Checked out ${l.itemId} to ${l.borrowerId}. Tell the borrower: due ${l.dueOn}${l.dueBy ? ` by ${l.dueBy}` : ''}.` })
@@ -24,11 +23,10 @@ export function DeskCheckout({ user }) {
 
   return (
     <section>
-      <ScreenHeader title="Desk check-out" reqs="R07 R12">Enter or scan the item ID and the borrower's university ID.</ScreenHeader>
+      <ScreenHeader title="Desk check-out" reqs="R07 R12 R24">Enter or scan the item ID and the borrower's university ID.</ScreenHeader>
       <form className="card form-grid" onSubmit={submit} aria-label="Check-out">
         <Field label="Item ID"><input autoFocus value={itemId} onChange={e => setItemId(e.target.value)} placeholder="e.g. EK-001" required /></Field>
         <Field label="Borrower university ID"><input value={borrowerId} onChange={e => setBorrowerId(e.target.value)} placeholder="e.g. s1001" required /></Field>
-        <label className="check"><input type="checkbox" checked={forCourse} onChange={e => setForCourse(e.target.checked)} /> Lecturer course loan (BR-01)</label>
         <div className="actions"><button type="submit" className="primary">Check out</button></div>
         <Outcome outcome={outcome} />
       </form>

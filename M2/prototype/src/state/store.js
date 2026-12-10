@@ -6,7 +6,7 @@ import { atTime } from '../domain/dates.js'
 import { tick } from '../domain/overdue.js'
 import { DEMO_START, createSeedState } from '../domain/seed.js'
 
-export const STORAGE_KEY = 'makerloan.m1.v2'
+export const STORAGE_KEY = 'makerloan.m2.v1'
 
 const withNow = clock => ({ date: clock.date, time: clock.time, now: atTime(clock.date, clock.time) })
 

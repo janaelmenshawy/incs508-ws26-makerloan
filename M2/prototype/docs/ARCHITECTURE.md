@@ -10,9 +10,9 @@ src/
     eligibility.js   one guard chain for reserve and check-out (BR-04 -> BR-02)
     status.js        derived item status (SRS Appendix B) + cached lookup indexes
     catalog.js       F1  R01 saveItem, R02/R03 searchItems
-    reservations.js  F2  R04 reserve, cancel, BR-03 expiry
-    loans.js         F3  R07 checkOut, R08 checkIn
-    overview.js      F3  R09 rows, filters, CSV
+    reservations.js  F2  R04 reserve, cancel; R23 BR-03 release
+    loans.js         F3  R07/R24 checkOut, R08 checkIn
+    overview.js      F3  R09 rows, filters; R21 CSV
     overdue.js       F4  R11 notice engine, tick()
     settings.js      F4  R13 updateSettings
     commands.js      the single command dispatcher

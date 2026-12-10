@@ -1,4 +1,4 @@
-// F3 Item overview (R09): every item with status, holder and due date; filters; CSV export.
+// F3 Item overview (R09): every item with status, holder and due date; filters. R21: CSV export.
 import { isOverdue } from './policy.js'
 import { itemStatus, openLoanFor, userById } from './status.js'
 

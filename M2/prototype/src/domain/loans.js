@@ -1,4 +1,4 @@
-// F3 Desk check-out and check-in: R07 (check-out with BR-01 due date) and R08 (check-in with condition).
+// F3 Desk check-out and check-in: R07 (check-out, closes a collected reservation), R08 (check-in) and R24 (refusals).
 import { checkEligibility } from './eligibility.js'
 import { dueDate } from './policy.js'
 import { BORROWER_ROLES, CONDITIONS, LOAN_TYPES, ROLES, refusal } from './rules.js'
@@ -6,7 +6,7 @@ import { activeReservationsFor, itemById, openLoanFor, userById } from './status
 
 const DESK_ROLES = [ROLES.ASSISTANT, ROLES.MANAGER]
 
-export function checkOut(state, { actorId, itemId, borrowerId, forCourse = false }, clock) {
+export function checkOut(state, { actorId, itemId, borrowerId }, clock) {
   if (!DESK_ROLES.includes(userById(state, actorId)?.role)) return refusal('R07', 'only desk staff can check items out')
   const item = itemById(state, itemId)
   if (!item) return refusal('R07', `unknown item ID ${String(itemId ?? '').trim()}`)
@@ -18,14 +18,13 @@ export function checkOut(state, { actorId, itemId, borrowerId, forCourse = false
   const today = clock.date
   const reservations = activeReservationsFor(state, item.id)
   const own = reservations.find(r => r.borrowerId === borrower.id) ?? null
-  const course = borrower.role === ROLES.LECTURER && Boolean(forCourse || own?.forCourse)
-  const due = dueDate(state.settings, { role: borrower.role, loanType: item.loanType, forCourse: course }, today)
+  const due = dueDate(state.settings, { role: borrower.role, loanType: item.loanType }, today)
 
-  // Someone else's reservation that is being held now, or starts before this loan would end.
+  // R24: someone else's reservation that is being held now, or starts before this loan would end.
   const blocking = reservations.find(r => r.borrowerId !== borrower.id && r.pickupDate <= due)
   if (blocking) {
     const msg = blocking.pickupDate <= today ? 'this item is held for another borrower\'s reservation' : `this item is reserved by someone else from ${blocking.pickupDate}`
-    return refusal(blocking.pickupDate <= today ? 'BR-03' : 'R04', msg)
+    return refusal('R24', msg)
   }
 
   const eligible = checkEligibility(state, borrower, item, today, { excludeReservationId: own?.id })
@@ -39,7 +38,6 @@ export function checkOut(state, { actorId, itemId, borrowerId, forCourse = false
     checkedOutAt: clock.now,
     dueOn: due,
     dueBy: item.loanType === LOAN_TYPES.MAKERSPACE_ONLY ? state.settings['BR-01'].deskClosingTime : null,
-    forCourse: course,
     reservationId: own?.id ?? null,
     // BR-04 values are frozen on the loan so R13 changes only affect later loans.
     policy: { ...state.settings['BR-04'] },

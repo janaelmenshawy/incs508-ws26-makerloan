@@ -13,9 +13,9 @@ const EVERYONE = Object.values(ROLES)
 
 export const SCREENS = [
   { id: 'catalog', label: 'Catalog', feature: 'F1', reqs: 'R01 R02 R03', roles: EVERYONE, Component: Catalog },
-  { id: 'reserve', label: 'Reserve', feature: 'F2', reqs: 'R04', roles: BORROWER_ROLES, Component: Reserve },
-  { id: 'mine', label: 'My reservations', feature: 'F2', reqs: 'R04 R11', roles: BORROWER_ROLES, Component: MyReservations },
-  { id: 'checkout', label: 'Desk check-out', feature: 'F3', reqs: 'R07', roles: [ROLES.ASSISTANT, ROLES.MANAGER], Component: DeskCheckout },
+  { id: 'reserve', label: 'Reserve', feature: 'F2', reqs: 'R04 R23', roles: BORROWER_ROLES, Component: Reserve },
+  { id: 'mine', label: 'My reservations', feature: 'F2', reqs: 'R04 R11 R23', roles: BORROWER_ROLES, Component: MyReservations },
+  { id: 'checkout', label: 'Desk check-out', feature: 'F3', reqs: 'R07 R24', roles: [ROLES.ASSISTANT, ROLES.MANAGER], Component: DeskCheckout },
   { id: 'checkin', label: 'Desk check-in', feature: 'F3', reqs: 'R08', roles: [ROLES.ASSISTANT, ROLES.MANAGER], Component: DeskCheckin },
   { id: 'overview', label: 'Item overview', feature: 'F3', reqs: 'R09', roles: [ROLES.ASSISTANT, ROLES.MANAGER], Component: Overview },
   { id: 'notices', label: 'Notice log', feature: 'F4', reqs: 'R11', roles: [ROLES.ASSISTANT, ROLES.MANAGER], Component: NoticeLog },

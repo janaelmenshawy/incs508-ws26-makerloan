@@ -69,7 +69,7 @@ export default function App() {
     <div className="app">
       <header className="top">
         <h1>MakerLoan</h1>
-        <span className="muted">Equipment loans for the university makerspace · Milestone 1 prototype</span>
+        <span className="muted">Equipment loans for the university makerspace · Milestone 2 prototype</span>
       </header>
       <DemoBar user={user} />
       {body}
