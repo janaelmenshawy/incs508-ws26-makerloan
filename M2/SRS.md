@@ -162,9 +162,10 @@ Priority: High (BG1, BG2). Every other feature works off this list. For borrower
 
 #### 4.1.3 Functional requirements
 
-**R01 (FR).** The system shall let the manager create and edit an item record with: item ID, name, category, loan type (take-home or makerspace-only), safety-relevant flag, condition, and finance asset number (3.3).
-*Test:* create an item with all seven fields, change its condition, reload. Every value is saved and shown.
+[modified] R01 (FR, F1): The system shall let the manager create and edit an item record with: item ID, name, category, loan type (take-home or makerspace-only), condition, and finance asset number (3.3).
+*Test:* create an item with all six fields, change its condition, reload. Every value is saved and shown.
 *From the case:* the catalog is in scope, and Becker keeps the asset register (BG1). *Prototype:* Catalog, add/edit item.
+*Change (v2.0):* modified, the safety-relevant flag is removed because F5 is deleted.
 
 **R02 (FR).** The system shall let any signed-in user search items by name or filter by category, and shall show each result's status (Available, Reserved, On loan, Out of service or Lost). If an item isn't Available, it shall also show the next date it's expected to be free.
 *Test:* put an item on loan with a known due date and search for it. The result says "On loan" and shows that date.
@@ -188,9 +189,10 @@ Priority: High (BG2). Today a student can walk across campus to the desk just to
 
 #### 4.2.3 Functional requirements
 
-**R04 (FR).** The system shall let a borrower reserve an available take-home item for a pickup date. It shall refuse, and name the rule, if the dates overlap another reservation or loan of that item, or if the request breaks BR-01, BR-02 or BR-03. A reservation nobody collects shall be released as BR-03 says.
-*Test:* (a) reserve a free item: confirmed. (b) reserve the same item for an overlapping date: refused, with the reason. (c) a student already at the BR-02 maximum tries again: refused, naming BR-02. (d) let the BR-03 hold time run out: the item is Available again.
+[modified] R04 (FR, F2): The system shall let a borrower reserve a take-home item for a pickup date. It shall refuse, and name the rule, if the loan that would start on the pickup date would overlap another reservation or loan of that item, or if the request breaks BR-01, BR-02 or BR-03.
+*Test:* (a) reserve a free item: confirmed. (b) reserve the same item for an overlapping date: refused, with the reason. (c) a student already at the BR-02 maximum tries again: refused, naming BR-02. (d) reserve an item that is on loan for a pickup date after its due date: confirmed.
 *From the case:* reservations are in scope (BG2). *Prototype:* Reserve, My reservations.
+*Change (v2.0):* modified, "available" is replaced by a date rule, and releasing an uncollected reservation moved to R23.
 
 **R05 (C).** Users shall sign in to MakerLoan only with their university account (3.3). MakerLoan shall not create or store passwords of its own.
 *Test:* the sign-in page only offers university sign-in, and the user database has no password field.
@@ -199,6 +201,11 @@ Priority: High (BG2). Today a student can walk across campus to the desk just to
 **R06 (NFR, availability).** MakerLoan shall be up 99% of each calendar month, not counting maintenance that's announced at least 24 hours ahead and done between 22:00 and 06:00.
 *Test:* check one month of uptime monitor logs. Unplanned downtime is no more than 1% of the month's minutes.
 *From the case:* BG2 means people reserve whenever they like, and IT does the hosting. *Prototype:* uptime target in the README, shown with a health-check page.
+
+[new] R23 (FR, F2): The system shall release a reservation that nobody collects by the end of the BR-03 hold time, and shall set the item back to Available.
+*Test:* reserve an item and let the BR-03 hold time run out. The reservation shows as Expired and the item is Available again.
+*From the case:* reservations are in scope, and a held item that nobody collects must come back to the borrowers (BG2). *Prototype:* My reservations.
+*Change (v2.0):* new, split out of R04.
 
 ### 4.3 F3 Desk check-out and check-in
 
@@ -214,21 +221,28 @@ Priority: High (BG1). Items change hands at the desk, so that's where MakerLoan 
 
 #### 4.3.3 Functional requirements
 
-**R07 (FR).** The system shall let a desk assistant check out an item by entering the item ID and the borrower's university ID. It shall record the borrower, the assistant, the check-out time and a due date set by BR-01.
-*Test:* check an item out to a student. The loan record shows all four values, and the due date matches BR-01 for students.
+[modified] R07 (FR, F3): The system shall let a desk assistant check out an item by entering the item ID and the borrower's university ID. It shall record the borrower, the assistant, the check-out time and a due date set by BR-01. If the borrower has a reservation for that item, the check-out shall mark it as collected.
+*Test:* check an item out to a student. The loan record shows all four values, and the due date matches BR-01 for students. Check out a reserved item to the borrower who reserved it: the reservation shows as collected.
 *From the case:* staff don't know who has an item (BG1). *Prototype:* Desk check-out.
+*Change (v2.0):* modified, a check-out now closes the borrower's reservation for that item as collected.
 
 **R08 (FR).** The system shall let a desk assistant check in an item, recording the return time, a condition of Good, Damaged or Incomplete, and an optional note. A Good item shall become Available. A Damaged or Incomplete item shall become Out of service.
 *Test:* check one item in as Good and another as Damaged with a note. The first is Available. The second is Out of service, and the note is saved.
 *From the case:* check-in is in scope, and repairs beyond noting condition are not. *Prototype:* Desk check-in.
 
-**R09 (FR).** The system shall show desk assistants and the manager a list of every item with its status, current holder and due date. The list shall filter by status, category and overdue, and the manager shall be able to export the filtered list as a CSV file.
-*Test:* filter on overdue. Only loans past their due date show up, and the export opens in a spreadsheet with the same rows. A borrower account can't open this list.
-*From the case:* BG1, and reports for the manager are in scope. *Prototype:* Item overview with filters and CSV export.
+[modified] R09 (FR, F3): The system shall show desk assistants and the manager a list of every item with its status, current holder and due date. The list shall filter by status, category and overdue.
+*Test:* filter on overdue. Only loans past their due date show up. A borrower account can't open this list.
+*From the case:* BG1, and reports for the manager are in scope. *Prototype:* Item overview with filters.
+*Change (v2.0):* modified, the CSV export moved to R21 in F6.
 
 **R10 (C).** MakerLoan shall run as a web app in the browser, hosted by IT (2.4), on the desk PCs that are already there. It shall use only software with no licence fees and need no new hardware.
 *Test:* the list of deployed components shows no paid licence, and the R07 and R08 desk flow works in a normal browser on one of the current desk PCs.
 *From the case:* the budget is small and fixed, and IT does the hosting. *Prototype:* runs in a browser on free components (README).
+
+[new] R24 (FR, F3): The system shall refuse a check-out that would take the borrower over the BR-02 limit, or that would reach the pickup date of another borrower's reservation, and shall name the rule.
+*Test:* check out an item to a borrower who is already at the BR-02 maximum: refused, naming BR-02. Check out a reserved item to someone other than the borrower who reserved it: refused. Check out an item to a borrower when the loan would reach another borrower's pickup date: refused.
+*From the case:* loan limits and reservations are in scope, and the desk needs to know who has what (BG1, BG2). *Prototype:* Desk check-out.
+*Change (v2.0):* new, the check-out now checks the BR-02 limit and other borrowers' reservations.
 
 ### 4.4 F4 Overdue handling
 
@@ -270,11 +284,11 @@ Priority: High (BG4). Some equipment, like power tools, can only be used after a
 
 #### 4.5.3 Functional requirements
 
-[deleted] **R14 (FR).** The system shall let the safety officer record a safety briefing for a borrower, with the equipment category and the briefing date, and shall treat it as valid for the period in BR-05.
+[deleted] R14 (FR, F5): The system shall let the safety officer record a safety briefing for a borrower, with the equipment category and the briefing date, and shall treat it as valid for the period in BR-05.
 *Test:* record a briefing dated today. The borrower shows as cleared for that category. Record one dated before the BR-05 period: it shows as expired.
 *From the case:* briefings are hard to check at the desk, and Okafor owns them (BG4). *Prototype:* Safety briefings.
 
-[deleted] **R15 (FR).** The system shall refuse a reservation or check-out of an item flagged safety-relevant (R01) when the borrower has no valid briefing for its category, and shall show the reason to the borrower or desk assistant.
+[deleted] R15 (FR, F5): The system shall refuse a reservation or check-out of an item flagged safety-relevant (R01) when the borrower has no valid briefing for its category, and shall show the reason to the borrower or desk assistant.
 *Test:* for a borrower who isn't cleared, reservation and check-out are both refused with the BR-05 message. After R14 records a briefing, both work.
 *From the case:* BG4. *Prototype:* refusal message on Reserve and Desk check-out.
 
