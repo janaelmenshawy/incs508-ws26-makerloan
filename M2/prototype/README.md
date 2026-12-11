@@ -15,7 +15,7 @@ Other scripts:
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | Runs the 66 automated checks (unit, integration, concurrency, edge cases) with Node's built-in test runner |
+| `npm test` | Runs the 70 automated checks (unit, integration, concurrency, edge cases) with Node's built-in test runner |
 | `npm run lint` | ESLint |
 | `npm run build` | Production build in `dist/` (any static web server can host it) |
 | `npm run verify` | Runs test, lint and build together |

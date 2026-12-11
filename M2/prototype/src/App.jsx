@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { ROLE_LABELS } from './domain/rules.js'
 import Health from './screens/Health.jsx'
 import SignIn from './screens/SignIn.jsx'
-import { screensFor } from './screens/screens.js'
+import { SCREENS, screensFor } from './screens/screens.js'
 import { signIn, store, useCurrentUser, useStore } from './state/useStore.js'
 import { Req } from './ui/components.jsx'
 import './ui/app.css'
@@ -50,6 +50,8 @@ export default function App() {
   else {
     const allowed = screensFor(user.role)
     const current = allowed.find(s => s.id === route) ?? allowed[0]
+    // SRS 4.6.2: a role that may not open a screen is told no, not silently redirected.
+    const denied = SCREENS.find(s => s.id === route && !allowed.includes(s))
     const Screen = current.Component
     body = (
       <>
@@ -60,7 +62,10 @@ export default function App() {
             </a>
           ))}
         </nav>
-        <main><Screen key={current.id} user={user} /></main>
+        <main>
+          {denied && <p role="alert" className="notice error">Not allowed: {denied.label} is not available to your role ({denied.reqs.split(' ')[0]}).</p>}
+          <Screen key={current.id} user={user} />
+        </main>
       </>
     )
   }

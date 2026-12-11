@@ -23,7 +23,7 @@ export function checkOut(state, { actorId, itemId, borrowerId }, clock) {
   // R24: someone else's reservation that is being held now, or starts before this loan would end.
   const blocking = reservations.find(r => r.borrowerId !== borrower.id && r.pickupDate <= due)
   if (blocking) {
-    const msg = blocking.pickupDate <= today ? 'this item is held for another borrower\'s reservation' : `this item is reserved by someone else from ${blocking.pickupDate}`
+    const msg = blocking.pickupDate <= today ? 'this item is reserved by another borrower and held for them' : `this item is reserved by someone else from ${blocking.pickupDate}`
     return refusal('R24', msg)
   }
 

@@ -10,7 +10,7 @@ const newItem = {
 }
 
 describe('R01 create and edit item records', () => {
-  it('saves all seven fields and edits condition (SRS R01 test)', () => {
+  it('saves all six fields and edits condition (SRS R01 test)', () => {
     let s = must(seeded(), 'saveItem', { actorId: IDS.richter, item: newItem, isNew: true })
     s = must(s, 'saveItem', { actorId: IDS.richter, item: { ...newItem, condition: 'Damaged' } })
     const saved = s.items.find(i => i.id === 'CA-100')
@@ -76,5 +76,12 @@ describe('R03 search performance', () => {
     times.sort((a, b) => a - b)
     const p95 = times[Math.ceil(times.length * 0.95) - 1]
     assert.ok(p95 < 2000, `p95 was ${p95} ms`)
+  })
+})
+
+describe('seed data quality', () => {
+  it('every item has a unique finance asset number (R01, R20)', () => {
+    const numbers = seeded().items.map(i => i.assetNumber)
+    assert.equal(new Set(numbers).size, numbers.length)
   })
 })
