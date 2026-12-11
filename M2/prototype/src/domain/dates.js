@@ -48,3 +48,26 @@ export function daysBetween(from, to) {
 export function compareDates(a, b) {
   return a < b ? -1 : a > b ? 1 : 0
 }
+
+// ISO 8601 calendar week label, e.g. '2026-W48' (used by F6 R17 usage report).
+export function isoWeek(value) {
+  const date = parseDate(value)
+  date.setUTCDate(date.getUTCDate() + 4 - (date.getUTCDay() || 7))
+  const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1))
+  const week = Math.ceil(((date - yearStart) / 86400000 + 1) / 7)
+  return `${date.getUTCFullYear()}-W${String(week).padStart(2, '0')}`
+}
+
+export function weeksInRange(start, end) {
+  if (!isDateString(start) || !isDateString(end) || start > end) return []
+  const weeks = []
+  const seen = new Set()
+  for (let d = start; d <= end; d = addDays(d, 1)) {
+    const w = isoWeek(d)
+    if (!seen.has(w)) {
+      seen.add(w)
+      weeks.push(w)
+    }
+  }
+  return weeks
+}

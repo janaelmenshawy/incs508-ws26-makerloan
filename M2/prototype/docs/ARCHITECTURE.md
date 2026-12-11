@@ -15,6 +15,7 @@ src/
     overview.js      F3  R09 rows, filters; R21 CSV
     overdue.js       F4  R11 notice engine, tick()
     settings.js      F4  R13 updateSettings
+    reports.js       F6  R16–R22 semester reports and CSV exports
     commands.js      the single command dispatcher
     seed.js          demo data and the 2,000-item generator
   state/
