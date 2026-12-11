@@ -6,6 +6,7 @@ import Health from './Health.jsx'
 import MyReservations from './MyReservations.jsx'
 import NoticeLog from './NoticeLog.jsx'
 import Overview from './Overview.jsx'
+import Reports from './Reports.jsx'
 import Reserve from './Reserve.jsx'
 import RuleSettings from './RuleSettings.jsx'
 
@@ -20,6 +21,7 @@ export const SCREENS = [
   { id: 'overview', label: 'Item overview', feature: 'F3', reqs: 'R09', roles: [ROLES.ASSISTANT, ROLES.MANAGER], Component: Overview },
   { id: 'notices', label: 'Notice log', feature: 'F4', reqs: 'R11', roles: [ROLES.ASSISTANT, ROLES.MANAGER], Component: NoticeLog },
   { id: 'settings', label: 'Rule settings', feature: 'F4', reqs: 'R13', roles: [ROLES.MANAGER], Component: RuleSettings },
+  { id: 'reports', label: 'Reports', feature: 'F6', reqs: 'R16 R17 R18 R19 R20 R21 R22', roles: [ROLES.MANAGER], Component: Reports },
   { id: 'health', label: 'Health', feature: 'F2', reqs: 'R06', roles: EVERYONE, Component: Health },
 ]
 

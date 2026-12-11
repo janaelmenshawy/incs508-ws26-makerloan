@@ -92,3 +92,12 @@ Team Member: Fady Maher (Member 6)
 Purpose: Update the M2 prototype for the modified requirements (R01, R04, R07, R09) and finish removing what F5 left behind. AI was used only for the prototype and its documentation, not for the SRS.
 Output Produced: Changes in M2/prototype: lecturer loan period no longer depends on a course (BR-01), Power tools removed from the demo data (AS-6), R21/R23/R24 badges and refusal codes on existing behaviour, new tests for R07 and R24, a fixed `npm test` script, a new storage key, and updated README, ARCHITECTURE and VERIFICATION notes.
 How Verified, Tested, or Modified: Claude ran `npm run verify` (57 tests pass, lint clean, build OK) and a headless Chromium smoke test of the changed flows.
+
+---
+
+Date: 11 Dec 2026
+Tool: Antigravity (Google)
+Team Member: Ziad Islam (Member 5)
+Purpose: Implement F6 Semester reports (R16–R22) in the M2 prototype, including pure report logic, CSV exports, the manager-only Reports screen, automated tests, and prototype documentation updates. AI was used only for the prototype, not for the SRS.
+Output Produced: Added `isoWeek` and `weeksInRange` to `M2/prototype/src/domain/dates.js`; created `M2/prototype/src/domain/reports.js` (R16–R22 report calculations and RFC 4180 CSV serializers), `M2/prototype/src/screens/Reports.jsx` (period picker, Usage, Demand, Overdue, Lost-and-damaged tables with Export CSV buttons and R16–R22 badges), and `M2/prototype/test/f6-reports.test.js` (9 automated tests covering every SRS R16–R22 test); wired Reports into `M2/prototype/src/screens/screens.js` (manager-only) and added heading styles in `M2/prototype/src/ui/app.css`; updated `M2/prototype/README.md`, `docs/ARCHITECTURE.md`, and `docs/VERIFICATION.md`.
+How Verified, Tested, or Modified: Ran `npm run verify` in `M2/prototype`: all 66 tests across 24 suites pass (including all R16–R22 acceptance tests and R22 PII checks), ESLint reports 0 problems, and the Vite production build succeeds cleanly. Modifications: none.

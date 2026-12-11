@@ -1,6 +1,6 @@
 # MakerLoan prototype (Milestone 2)
 
-A browser prototype of MakerLoan for Iteration 2. F5 Safety clearance is removed, and F1 to F4 follow the modified requirements. Each screen and control carries a small badge such as `R04`, which names the requirement it demonstrates.
+A browser prototype of MakerLoan for Iteration 2. F5 Safety clearance is removed, F1 to F4 follow the modified requirements, and F6 Semester reports (R16–R22) is added. Each screen and control carries a small badge such as `R04`, which names the requirement it demonstrates.
 
 ## Run it
 
@@ -15,7 +15,7 @@ Other scripts:
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | Runs the 57 automated checks (unit, integration, concurrency, edge cases) with Node's built-in test runner |
+| `npm test` | Runs the 66 automated checks (unit, integration, concurrency, edge cases) with Node's built-in test runner |
 | `npm run lint` | ESLint |
 | `npm run build` | Production build in `dist/` (any static web server can host it) |
 | `npm run verify` | Runs test, lint and build together |
@@ -33,10 +33,10 @@ The app keeps its data in the browser (localStorage), so a refresh keeps your ch
 | st2001 | Nadia Salem | Staff | 14-day loans |
 | l3001 | Prof. Lea Hoffmann | Lecturer | 28-day loans |
 | a4001 | Samir Aziz | Desk assistant | Check-out, check-in, overview, notices |
-| m5001 | Jonas Richter | Manager | Desk screens above, plus catalog editing, CSV export and rule settings |
+| m5001 | Jonas Richter | Manager | Desk screens above, plus catalog editing, CSV export, rule settings and F6 Reports |
 
 
-## Demo script and traceability (R01–R13, R23, R24)
+## Demo script and traceability (R01–R13, R16–R24)
 
 Each row follows the SRS "Test:" line for that requirement. "Test file" names the automated check.
 
@@ -57,8 +57,15 @@ Each row follows the SRS "Test:" line for that requirement. "Test file" names th
 | R13 | NFR | F4 | Rule settings (manager) | Set student loan days to 10 and save. The next student check-out is due in 10 days; existing loans keep their date. No code change needed. | `domain/settings.js`, `rules.js` | `f4-overdue.test.js` |
 | R23 | FR | F2 | My reservations (borrower) | After **Reset demo**, click **+1 day** until the clock is past 12:00 on 1 Dec: RES-1 turns Expired and VR-001 is Available. | `reservations.js` `expireReservations` | `f2-reservations.test.js` |
 | R24 | FR | F3 | Desk check-out (assistant) | EK-001 + s1004: refused (BR-02). VR-001 + st2001: refused, reserved by someone else. VR-002 + s1001: refused, the loan would reach the pickup date. | `loans.js` `checkOut` | `f3-desk.test.js` |
+| R16 | FR | F6 | Reports (manager only) | Sign in as Jonas Richter (`m5001`) and open **Reports**. Narrow the period so a known loan falls outside it; it disappears from every report. Widen the period and it returns. Desk assistants and borrowers cannot open Reports. | `domain/reports.js`, `screens/Reports.jsx` | `f6-reports.test.js` |
+| R17 | FR | F6 | Reports — Usage (manager) | Pick a period covering multiple calendar weeks: each category shows check-outs per ISO week and the period total. | `reports.js` `usageReport` | `f6-reports.test.js` |
+| R18 | FR | F6 | Reports — Demand (manager) | Items are ranked highest first by reservations + check-outs in the period with their category; a collected reservation counts once. | `reports.js` `demandReport` | `f6-reports.test.js` |
+| R19 | FR | F6 | Reports — Overdue (manager) | Each category shows loans due in the period, how many came back late, and how many are still out. | `reports.js` `overdueReport` | `f6-reports.test.js` |
+| R20 | FR | F6 | Reports — Lost and damaged (manager) | Lists items marked Lost (BR-04) or checked in Damaged/Incomplete (R08) during the period with finance asset numbers, new status, date changed and check-in note; earlier items are excluded. | `reports.js` `lostAndDamagedReport` | `f6-reports.test.js` |
+| R21 | FR | F6 | Item overview, Reports (manager) | Click **Export CSV** on a filtered Item overview or any of the four reports to download a spreadsheet CSV with the exact screen rows and columns. Desk assistants see no export button. | `overview.js` `toCsv`, `reports.js` `*Csv` | `f3-desk.test.js`, `f6-reports.test.js` |
+| R22 | NFR | F6 | Reports and CSV files | None of the R17–R20 report screens or downloaded CSV files contain any borrower's name or university ID. | `domain/reports.js`, `screens/Reports.jsx` | `f6-reports.test.js` |
 
-R14 and R15 are deleted with F5. R21 (CSV export, F6) is shown by **Export CSV** on Item overview for the manager.
+R14 and R15 are deleted with F5.
 
 Business-rule values exist in one place: `src/domain/rules.js` (defaults) and the manager's Rule settings (live values).
 
