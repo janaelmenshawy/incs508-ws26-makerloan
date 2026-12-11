@@ -10,7 +10,7 @@ const newItem = {
 }
 
 describe('R01 create and edit item records', () => {
-  it('saves all seven fields and edits condition (SRS R01 test)', () => {
+  it('saves all six fields and edits condition (SRS R01 test)', () => {
     let s = must(seeded(), 'saveItem', { actorId: IDS.richter, item: newItem, isNew: true })
     s = must(s, 'saveItem', { actorId: IDS.richter, item: { ...newItem, condition: 'Damaged' } })
     const saved = s.items.find(i => i.id === 'CA-100')

@@ -74,6 +74,14 @@ describe('R24 check-out refusals', () => {
     assert.equal(out.rule, 'R24')
     assert.match(out.message, /reserved/)
   })
+  it("(b) refuses an item reserved by another borrower for today, saying it's reserved", () => {
+    const out = run(seeded(), 'checkOut', { actorId: IDS.samir, itemId: 'VR-001', borrowerId: IDS.nadia })
+    assert.equal(out.rule, 'R24')
+    assert.match(out.message, /reserved/)
+  })
+  it('(d) the same item checks out to the borrower who reserved it (R07)', () => {
+    assert.equal(run(seeded(), 'checkOut', { actorId: IDS.samir, itemId: 'VR-001', borrowerId: IDS.leila }).ok, true)
+  })
 })
 
 describe('R08 check-in', () => {

@@ -6,7 +6,7 @@ Automated checks run on 11 Dec 2026 with Node 22.
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Automated tests | `npm test` | 68 passed, 0 failed (24 suites) |
+| Automated tests | `npm test` | 70 passed, 0 failed (24 suites) |
 | Lint | `npm run lint` | 0 problems |
 | Production build | `npm run build` | OK (82.28 kB gzipped JS) |
 
