@@ -15,7 +15,7 @@ export default function Health() {
   }, [])
   const report = {
     status: 'ok',
-    version: '1.0.0',
+    version: '2.0.0',
     uptimeSeconds: Math.floor((now - loadedAt) / 1000),
     items: state.items.length,
     stateVersion: state.version,

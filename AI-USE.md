@@ -101,3 +101,12 @@ Team Member: Ziad Islam (Member 5)
 Purpose: Implement F6 Semester reports (R16–R22) in the M2 prototype, including pure report logic, CSV exports, the manager-only Reports screen, automated tests, and prototype documentation updates. AI was used only for the prototype, not for the SRS.
 Output Produced: Added `isoWeek` and `weeksInRange` to `M2/prototype/src/domain/dates.js`; created `M2/prototype/src/domain/reports.js` (R16–R22 report calculations and RFC 4180 CSV serializers), `M2/prototype/src/screens/Reports.jsx` (period picker, Usage, Demand, Overdue, Lost-and-damaged tables with Export CSV buttons and R16–R22 badges), and `M2/prototype/test/f6-reports.test.js` (9 automated tests covering every SRS R16–R22 test); wired Reports into `M2/prototype/src/screens/screens.js` (manager-only) and added heading styles in `M2/prototype/src/ui/app.css`; updated `M2/prototype/README.md`, `docs/ARCHITECTURE.md`, and `docs/VERIFICATION.md`.
 How Verified, Tested, or Modified: Ran `npm run verify` in `M2/prototype`: all 66 tests across 24 suites pass (including all R16–R22 acceptance tests and R22 PII checks), ESLint reports 0 problems, and the Vite production build succeeds cleanly. Modifications: none.
+
+---
+
+Date: 11 Dec 2026
+Tool: Claude Code (Anthropic, Claude Sonnet 5.5)
+Team Member: Ahmed Atef
+Purpose: Audit `Itr2` against the team's final Milestone 2 SRS and the Milestone 2 brief, and fix the gaps. The SRS text was not written by the AI.
+Output Produced: `M2/SRS.md` replaced with the final Version 2.0 text. In `M2/prototype`: the item-overview screen and its CSV now use one column list (`OVERVIEW_COLUMNS` and `overviewTable` in `src/domain/overview.js`), so the CSV has the same columns as the screen (R21). Seed finance asset numbers were made unique (`FIN-LP001` instead of `FIN-001` for every `-001` item). Tests were added for both, and the R20 test now expects the unique asset numbers.
+How Verified, Tested, or Modified: Compared every requirement line of `M2/SRS.md` with the `Itr1` SRS by script: untagged lines are identical, `[deleted]` lines keep their text, and the 15 tags use the exact format. `npm run verify` in `M2/prototype` passes (68 tests, lint clean, build OK). Modifications: none yet by the team member; the team member should review this entry before submission.

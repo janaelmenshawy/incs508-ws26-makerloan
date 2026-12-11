@@ -1,7 +1,7 @@
 // F3 R09: every item with status, holder and due date; filters. R21: manager CSV export.
 import { useState } from 'react'
 import { categories } from '../domain/catalog.js'
-import { overviewRows, toCsv } from '../domain/overview.js'
+import { overviewRows, overviewTable, toCsv } from '../domain/overview.js'
 import { ROLES, STATUSES } from '../domain/rules.js'
 import { useStore } from '../state/useStore.js'
 import { Field, Req, ScreenHeader, StatusPill } from '../ui/components.jsx'
@@ -10,6 +10,7 @@ export default function Overview({ user }) {
   const { state, clock } = useStore()
   const [filters, setFilters] = useState({ status: '', category: '', overdue: false })
   const rows = overviewRows(state, clock.date, filters)
+  const table = overviewTable(rows)
   const set = (k, v) => setFilters(f => ({ ...f, [k]: v }))
 
   function exportCsv() {
@@ -42,11 +43,11 @@ export default function Overview({ user }) {
       </div>
       <p className="muted small">{rows.length} item(s)</p>
       <div className="table-wrap"><table>
-        <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Status</th><th>Holder</th><th>Due</th></tr></thead>
-        <tbody>{rows.map(r => (
+        <thead><tr>{table.columns.map(c => <th key={c}>{c}</th>)}</tr></thead>
+        <tbody>{rows.map((r, n) => (
           <tr key={r.id} className={r.overdue ? 'overdue' : ''}>
-            <td className="mono">{r.id}</td><td>{r.name}</td><td>{r.category}</td><td><StatusPill status={r.status} /></td>
-            <td>{r.holder && `${r.holder} (${r.holderId})`}</td><td>{r.dueOn}{r.overdue && ' · overdue'}</td>
+            <td className="mono">{table.rows[n][0]}</td><td>{table.rows[n][1]}</td><td>{table.rows[n][2]}</td><td><StatusPill status={r.status} /></td>
+            <td>{table.rows[n][4]}</td><td>{table.rows[n][5]}</td>
           </tr>
         ))}</tbody>
       </table></div>

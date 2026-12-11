@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import { searchItems } from '../src/domain/catalog.js'
 import { holdings } from '../src/domain/eligibility.js'
-import { overviewRows, toCsv } from '../src/domain/overview.js'
+import { OVERVIEW_COLUMNS, overviewRows, overviewTable, toCsv } from '../src/domain/overview.js'
 import { tick } from '../src/domain/overdue.js'
 import { IDS, TODAY, clockAt, must, plus, run, seeded } from './helpers.js'
 
@@ -102,6 +102,17 @@ describe('R09 item overview and R21 CSV', () => {
     const csv = toCsv(rows).trim().split('\r\n')
     assert.equal(csv.length, 2)
     assert.match(csv[1], /^CA-001,/)
+  })
+  it('R21: the CSV has exactly the columns and rows the screen shows', () => {
+    const rows = overviewRows(seeded(), TODAY, {})
+    const csv = toCsv(rows).trim().split('\r\n')
+    assert.equal(csv[0], OVERVIEW_COLUMNS.join(','))
+    assert.equal(csv.length, rows.length + 1)
+    assert.equal(overviewTable(rows).rows.length, rows.length)
+    assert.ok(overviewTable(rows).rows.every(cells => cells.length === OVERVIEW_COLUMNS.length))
+    const overdue = overviewTable(overviewRows(seeded(), TODAY, { overdue: true })).rows[0]
+    assert.match(overdue[5], /overdue$/)
+    assert.match(overdue[4], /Omar Nabil \(s1002\)/)
   })
   it('filters by status and category and lists every item unfiltered', () => {
     const s = seeded()

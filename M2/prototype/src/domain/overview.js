@@ -24,8 +24,6 @@ export function overviewRows(state, today, { status = '', category = '', overdue
   return rows
 }
 
-const CSV_COLUMNS = [['id', 'Item ID'], ['name', 'Name'], ['category', 'Category'], ['status', 'Status'], ['holder', 'Holder'], ['holderId', 'Holder ID'], ['dueOn', 'Due date'], ['overdue', 'Overdue']]
-
 function csvCell(value) {
   let text = String(value ?? '')
   // Neutralise spreadsheet formulas, then quote per RFC 4180.
@@ -33,8 +31,17 @@ function csvCell(value) {
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
 }
 
+// R21: one column list for the screen and the CSV file, so they always show the same rows and columns.
+export const OVERVIEW_COLUMNS = ['Item ID', 'Name', 'Category', 'Status', 'Holder', 'Due']
+
+export function overviewTable(rows) {
+  return {
+    columns: OVERVIEW_COLUMNS,
+    rows: rows.map(r => [r.id, r.name, r.category, r.status, r.holder ? `${r.holder} (${r.holderId})` : '', r.dueOn + (r.overdue ? ' · overdue' : '')]),
+  }
+}
+
 export function toCsv(rows) {
-  const lines = [CSV_COLUMNS.map(([, label]) => label).join(',')]
-  for (const row of rows) lines.push(CSV_COLUMNS.map(([key]) => csvCell(key === 'overdue' ? (row.overdue ? 'yes' : 'no') : row[key])).join(','))
-  return `${lines.join('\r\n')}\r\n`
+  const table = overviewTable(rows)
+  return `${[table.columns, ...table.rows].map(cells => cells.map(csvCell).join(',')).join('\r\n')}\r\n`
 }

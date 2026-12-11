@@ -23,7 +23,7 @@ const item = (id, name, category, extra = {}) => ({
   category,
   loanType: LOAN_TYPES.TAKE_HOME,
   condition: CONDITIONS.GOOD,
-  assetNumber: `FIN-${id.replace(/\D/g, '')}`,
+  assetNumber: `FIN-${id.replace(/[^A-Za-z0-9]/g, '')}`,
   lost: false,
   ...extra,
 })

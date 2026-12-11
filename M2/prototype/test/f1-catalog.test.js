@@ -78,3 +78,10 @@ describe('R03 search performance', () => {
     assert.ok(p95 < 2000, `p95 was ${p95} ms`)
   })
 })
+
+describe('seed data quality', () => {
+  it('every item has a unique finance asset number (R01, R20)', () => {
+    const numbers = seeded().items.map(i => i.assetNumber)
+    assert.equal(new Set(numbers).size, numbers.length)
+  })
+})
